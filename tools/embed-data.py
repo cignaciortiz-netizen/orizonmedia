@@ -23,6 +23,15 @@ START, END = "<!--SITE-DATA-START-->", "<!--SITE-DATA-END-->"
 VOID = {"img", "br", "hr", "input", "meta", "link"}
 
 
+def _inline_for_p(value):
+    """Un <p> no puede contener <div>/<p>: el navegador lo parte y duplica el texto.
+    Para el HTML estático se usan <span style="display:block">; el JS luego pone el valor real."""
+    if not re.search(r"<(div|p|ul|ol|h[1-6]|blockquote)\b", value, re.I):
+        return value
+    value = re.sub(r"<(div|p)\b[^>]*>", '<span style="display:block">', value, flags=re.I)
+    return re.sub(r"</(div|p)>", "</span>", value, flags=re.I)
+
+
 def bake_texts(html, data):
     changed = 0
     open_re = re.compile(r'<(\w+)\b[^>]*\bdata-edit-key="([^"]+)"[^>]*>')
@@ -42,13 +51,15 @@ def bake_texts(html, data):
         if end is None:
             print("AVISO: no encontré el cierre de", key, file=sys.stderr)
             continue
-        spans.append((m.end(), end, key))
+        spans.append((m.end(), end, key, tag))
     out, last = [], 0
-    for start, end, key in spans:
+    for start, end, key, tag in spans:
         if start < last:  # elemento editable dentro de otro: ya cubierto
             continue
         out.append(html[last:start])
         new = data[key]
+        if tag == 'p':
+            new = _inline_for_p(new)
         if html[start:end] != new:
             changed += 1
         out.append(new)
