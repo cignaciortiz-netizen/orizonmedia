@@ -1612,7 +1612,7 @@ body.edit-mode .pf-chips{ display:none; }
 
 /* ===== Casos por capítulos (línea narrativa) ===== */
 .legacy{ display:none !important; }
-a[href="#portafolio"]{ display:none !important; }
+
 .story{ padding-top:96px; }
 .story-lead{ color:var(--text-dim); max-width:640px; font-size:16px; line-height:1.6; margin:-4px 0 48px; }
 .chap{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:40px; align-items:center; padding:44px 0; border-top:1px solid var(--card-border); }
@@ -1638,6 +1638,68 @@ a[href="#portafolio"]{ display:none !important; }
 .more{ border-top:1px solid var(--card-border); padding-top:40px; margin-top:8px; }
 .more h3{ font-size:22px; margin-bottom:16px; text-align:left; }
 @media(max-width:900px){ .chap{ grid-template-columns:1fr; gap:22px; padding:34px 0; } .reel{ flex-basis:44vw; } }
+
+/* ===== v2: franja slim, servicios bento, muro de trabajo, resultados de negocio ===== */
+.stats{ padding:26px 0 !important; border-top:1px solid var(--card-border) !important; border-bottom:1px solid var(--card-border) !important; }
+.stats-grid{ gap:0 !important; }
+.stat{ flex-direction:row !important; align-items:center !important; gap:14px !important; padding:0 24px !important; border:0 !important; border-right:1px solid var(--card-border) !important; border-radius:0 !important; background:none !important; overflow:visible; }
+.stat:last-child{ border-right:0 !important; }
+.stat::after{ display:none !important; }
+.stat:hover{ transform:none; box-shadow:none; border-color:var(--card-border) !important; }
+.stat-icon{ width:40px !important; height:40px !important; border-radius:12px !important; box-shadow:none !important; }
+.stat-icon svg{ width:20px !important; height:20px !important; }
+.stat-num{ font-size:26px !important; background:none !important; color:var(--text) !important; -webkit-text-fill-color:currentColor; }
+.stat-label{ font-size:11px !important; margin-top:3px !important; }
+.stat-sub{ display:none !important; }
+@media(max-width:900px){ .stats-grid{ grid-template-columns:repeat(2,1fr) !important; row-gap:18px !important; } .stat{ border-right:0 !important; padding:0 10px !important; } }
+@media(max-width:480px){ .stat-icon{ display:none; } .stats{ padding:22px 0 !important; } .stat{ padding:0 6px !important; } .stat-num{ font-size:24px !important; } }
+
+.services-grid{ grid-template-columns:1.25fr 1fr !important; grid-template-rows:repeat(2,minmax(230px,auto)); gap:18px !important; }
+.service-card{ position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; padding:28px !important; border-radius:22px !important; min-height:230px; isolation:isolate; }
+.service-card.svc-big{ grid-row:1/3; min-height:480px; }
+.service-card .svc-bg{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; opacity:.55; transition:transform 1.2s cubic-bezier(.2,.7,.2,1), opacity .5s; }
+.service-card::after{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,rgba(8,10,12,.94) 10%,rgba(8,10,12,.45) 60%,rgba(8,10,12,.25)); }
+.service-card:hover .svc-bg{ transform:scale(1.07); opacity:.75; }
+.service-card .service-icon{ position:absolute; top:22px; left:22px; margin:0 !important; }
+.service-card h3{ font-size:clamp(20px,2vw,26px) !important; }
+.service-card.svc-big p{ max-width:420px; }
+.svc-brand{ background:radial-gradient(120% 120% at 100% 0%,rgba(45,224,194,.18),transparent 55%),var(--card); }
+.svc-deco{ position:absolute; right:26px; top:20px; z-index:-1; display:flex; align-items:center; gap:8px; }
+.svc-deco span{ font-family:'Archivo Black',sans-serif; font-size:88px; line-height:1; color:transparent; -webkit-text-stroke:1.5px rgba(45,224,194,.55); margin-right:6px; }
+.svc-deco i{ width:26px; height:26px; border-radius:50%; background:var(--teal); box-shadow:0 0 18px rgba(45,224,194,.6); }
+.svc-deco i:nth-of-type(2){ background:#fff; box-shadow:none; } .svc-deco i:nth-of-type(3){ background:#10292a; border:1px solid rgba(255,255,255,.3); box-shadow:none; }
+@media(max-width:800px){ .services-grid{ grid-template-columns:1fr !important; grid-template-rows:auto; } .service-card.svc-big{ grid-row:auto; min-height:360px; } }
+
+.wall-lead{ color:var(--text-dim); max-width:600px; margin:-4px 0 34px; font-size:16px; line-height:1.6; }
+.wall{ overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
+.wall-label{ padding:0 max(24px,calc((100vw - 1200px)/2 + 24px)); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); margin:10px 0 6px; }
+.wall-row{ overflow:hidden; padding:10px 0 14px; }
+.wall-track{ display:flex; gap:16px; width:max-content; animation:wallL 70s linear infinite; }
+.wall-row.r2 .wall-track{ animation-name:wallR; animation-duration:80s; }
+.wall:hover .wall-track{ animation-play-state:paused; }
+@keyframes wallL{ to{ transform:translateX(calc(-50% - 8px)); } }
+@keyframes wallR{ from{ transform:translateX(calc(-50% - 8px)); } to{ transform:translateX(0); } }
+.wall .reel{ flex:0 0 clamp(135px,14vw,190px); }
+.reel-cap small{ display:block; color:var(--teal); font-weight:600; letter-spacing:.08em; margin-top:3px; font-size:10px; }
+@media (prefers-reduced-motion: reduce){ .wall{ overflow-x:auto; } .wall-track{ animation:none; } }
+
+.out-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+.out-card{ border:1px solid var(--card-border); border-radius:22px; overflow:hidden; background:var(--card); display:flex; flex-direction:column; transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease; position:relative; }
+.out-card:hover{ border-color:rgba(45,224,194,.6); box-shadow:0 26px 70px -28px rgba(45,224,194,.4); }
+.out-photo{ position:relative; aspect-ratio:16/9; overflow:hidden; }
+.out-photo img{ width:100%; height:100%; object-fit:cover; transition:transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.out-card:hover .out-photo img{ transform:scale(1.07); }
+.out-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(0deg,var(--card),transparent 55%); }
+.out-tag{ position:absolute; left:16px; top:16px; z-index:2; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#03110d; background:var(--teal); padding:6px 12px; border-radius:999px; font-weight:700; }
+.out-body{ padding:6px 24px 26px; display:flex; flex-direction:column; gap:14px; flex:1; }
+.out-body h3{ font-size:22px; margin:0; text-align:left; }
+.out-res b{ display:block; font-family:'Archivo Black',sans-serif; font-size:clamp(44px,5vw,64px); line-height:1; background:linear-gradient(180deg,#fff,#9ff3e6); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.out-res span{ display:block; margin-top:6px; font-size:14px; color:var(--text); }
+.out-extra{ font-size:12.5px; color:var(--teal); font-weight:600; }
+.out-body dl{ margin:4px 0 0; display:grid; gap:12px; border-top:1px solid var(--card-border); padding-top:14px; }
+.out-body dt{ font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-faint); margin-bottom:3px; }
+.out-body dd{ margin:0; font-size:13.5px; color:var(--text-dim); line-height:1.5; }
+@media(max-width:900px){ .out-grid{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -1670,8 +1732,8 @@ a[href="#portafolio"]{ display:none !important; }
 <nav class="nav-links" id="navLinks">
 <a data-edit-key="edit-3" data-editable="true" href="#inicio">Inicio</a>
 <a data-edit-key="edit-5" data-editable="true" href="#servicios">Servicios</a>
+<a data-edit-key="edit-6" data-editable="true" href="#trabajo">Portafolio</a>
 <a data-edit-key="edit-4" data-editable="true" href="#casos">Casos de Éxito</a>
-<a data-edit-key="edit-6" data-editable="true" href="#portafolio">Portafolio</a>
 <a data-edit-key="edit-7" data-editable="true" href="#clientes">Clientes</a>
 <a data-edit-key="edit-8" data-editable="true" href="#testimonios">Testimonios</a>
 <a data-edit-key="edit-9" data-editable="true" href="#contacto">Contacto</a>
@@ -1763,17 +1825,17 @@ a[href="#portafolio"]{ display:none !important; }
 <h2 data-edit-key="edit-19" data-editable="true">Servicios</h2>
 </div>
 <div class="services-grid">
-<div class="service-card">
+<div class="service-card svc-big"><video class="svc-bg" muted loop playsinline preload="none" data-play="1" src="media/mdm-pasteles-final.mp4"></video>
 <div class="service-icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><rect x="6.5" y="2.5" width="11" height="19" rx="3" fill="currentColor" fill-opacity=".2"></rect><path d="M10.5 9.5l4 2.5-4 2.5z" fill="currentColor"></path><path d="M10 18.5h4M20 3.5v3M18.5 5h3"></path></svg></div>
 <h3 data-edit-key="edit-25" data-editable="true">Contenido digital</h3>
 <p data-edit-key="edit-53" data-editable="true">Creamos contenido de alto impacto para tus redes sociales, produciendo gráficas y piezas audiovisuales con un proceso planificado para reflejar tu marca con coherencia y calidad.</p>
 </div>
-<div class="service-card">
+<div class="service-card svc-ads"><video class="svc-bg" muted loop playsinline preload="none" data-play="1" src="media/pf-1.mp4"></video>
 <div class="service-icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><circle cx="11" cy="13" r="8" fill="currentColor" fill-opacity=".2"></circle><circle cx="11" cy="13" r="4.5"></circle><circle cx="11" cy="13" r="1.2" fill="currentColor"></circle><path d="M11 13l8-8M16 4.5h3.5V8"></path></svg></div>
 <h3 data-edit-key="edit-26" data-editable="true">PUBLICIDAD DIGITAL</h3>
 <p data-edit-key="edit-54" data-editable="true">Creamos y gestionamos campañas digitales en Google y Meta Ads, diseñando anuncios estratégicos con segmentación precisa y optimización constante para lograr resultados medibles.</p>
 </div>
-<div class="service-card">
+<div class="service-card svc-brand"><div class="svc-deco"><span>Aa</span><i></i><i></i><i></i></div>
 <div class="service-icon"><svg fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="28"><path d="M6.5 3.5h11l4 5.5L12 21 2.5 9z" fill="currentColor" fill-opacity=".2"></path><path d="M2.5 9h19M9 3.5L7.5 9 12 21l4.5-12L15 3.5"></path></svg></div>
 <h3 data-edit-key="edit-900" data-editable="true">Branding</h3>
 <p data-edit-key="edit-901" data-editable="true">Construimos una marca con personalidad propia: identidad, mensaje y tono que te diferencian de la competencia y hacen que tus clientes te prefieran.</p>
@@ -1781,54 +1843,51 @@ a[href="#portafolio"]{ display:none !important; }
 </div>
 </div>
 </section>
-<section class="section story" id="casos">
+<section class="section" id="trabajo">
+<div class="wrap">
+<div class="eyebrow">Trabajo reciente</div>
+<div class="section-head"><h2>Así se ve marcar la diferencia</h2></div>
+<p class="wall-lead">Contenido y publicidad hechos para negocios reales. Pasa el mouse para pausar, toca para verlo completo.</p>
+</div>
+<div class="wall">
+<div class="wall-label">Contenido orgánico</div>
+<div class="wall-row"><div class="wall-track"><div class="reel" tabindex="0" role="button" aria-label="Ver Dónde se trabaja" data-type="video" data-src="media/asfalmix-donde-se-trabaja.mp4" data-title="Dónde se trabaja" data-sub="Asfalmix"><video muted loop playsinline preload="metadata" src="media/asfalmix-donde-se-trabaja.mp4"></video><span class="reel-cap">Dónde se trabaja<small>Asfalmix</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Pasteles" data-type="video" data-src="media/mdm-pasteles-final.mp4" data-title="Pasteles" data-sub="MDM Global Trading"><video muted loop playsinline preload="metadata" src="media/mdm-pasteles-final.mp4"></video><span class="reel-cap">Pasteles<small>MDM Global Trading</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Pregunta y respuesta" data-type="video" data-src="media/asfalmix-pregunta-6.mp4" data-title="Pregunta y respuesta" data-sub="Asfalmix"><video muted loop playsinline preload="metadata" src="media/asfalmix-pregunta-6.mp4"></video><span class="reel-cap">Pregunta y respuesta<small>Asfalmix</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Ropa lisa · Parte 1" data-type="video" data-src="media/mdm-ropa-lisa.mp4" data-title="Ropa lisa · Parte 1" data-sub="MDM Global Trading"><video muted loop playsinline preload="metadata" src="media/mdm-ropa-lisa.mp4"></video><span class="reel-cap">Ropa lisa · Parte 1<small>MDM Global Trading</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Test de residuos" data-type="video" data-src="media/asfalmix-test-residuos.mp4" data-title="Test de residuos" data-sub="Asfalmix"><video muted loop playsinline preload="metadata" src="media/asfalmix-test-residuos.mp4"></video><span class="reel-cap">Test de residuos<small>Asfalmix</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Respuesta 1" data-type="video" data-src="media/mdm-respuesta-1.mp4" data-title="Respuesta 1" data-sub="MDM Global Trading"><video muted loop playsinline preload="metadata" src="media/mdm-respuesta-1.mp4"></video><span class="reel-cap">Respuesta 1<small>MDM Global Trading</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver No tengas miedo de equivocarte" data-type="video" data-src="media/mdm-amsterdam-recap.mp4" data-title="No tengas miedo de equivocarte" data-sub="MDM Global Trading"><video muted loop playsinline preload="metadata" src="media/mdm-amsterdam-recap.mp4"></video><span class="reel-cap">No tengas miedo de equivocarte<small>MDM Global Trading</small></span></div></div></div>
+<div class="wall-label">Contenido y publicidad</div>
+<div class="wall-row r2"><div class="wall-track"><div class="reel" tabindex="0" role="button" aria-label="Ver Pro tip ambulancia" data-type="video" data-src="media/lma-chicureo-ambulancia.mp4" data-title="Pro tip ambulancia" data-sub="La Mediagencia"><video muted loop playsinline preload="metadata" src="media/lma-chicureo-ambulancia.mp4"></video><span class="reel-cap">Pro tip ambulancia<small>La Mediagencia</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Triple pack promo" data-type="video" data-src="media/pf-1.mp4" data-title="Triple pack promo" data-sub="Trax Tires · Meta Ads"><video muted loop playsinline preload="metadata" src="media/pf-1.mp4"></video><span class="reel-cap">Triple pack promo<small>Trax Tires · Meta Ads</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver People experience" data-type="video" data-src="media/lma-people-experience.mp4" data-title="People experience" data-sub="La Mediagencia"><video muted loop playsinline preload="metadata" src="media/lma-people-experience.mp4"></video><span class="reel-cap">People experience<small>La Mediagencia</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Triple pack promo" data-type="video" data-src="media/pf-5.mp4" data-title="Triple pack promo" data-sub="Trax Tires · Meta Ads"><video muted loop playsinline preload="metadata" src="media/pf-5.mp4"></video><span class="reel-cap">Triple pack promo<small>Trax Tires · Meta Ads</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Construcción terrario" data-type="video" data-src="media/pf-4.mp4" data-title="Construcción terrario" data-sub="Terratepuy"><video muted loop playsinline preload="metadata" src="media/pf-4.mp4"></video><span class="reel-cap">Construcción terrario<small>Terratepuy</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Cosecha 2026" data-type="img" data-src="media/pf-8.jpeg" data-title="Cosecha 2026" data-sub="Pistachos RBS · Meta Ads"><img loading="lazy" alt="Cosecha 2026" src="media/pf-8.jpeg"><span class="reel-cap">Cosecha 2026<small>Pistachos RBS · Meta Ads</small></span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Terrario temático" data-type="img" data-src="media/pf-6.jpeg" data-title="Terrario temático" data-sub="Terratepuy"><img loading="lazy" alt="Terrario temático" src="media/pf-6.jpeg"><span class="reel-cap">Terrario temático<small>Terratepuy</small></span></div></div></div>
+</div>
+</section>
+<section class="section" id="casos">
 <div class="wrap">
 <div class="eyebrow">Casos de éxito</div>
-<div class="section-head"><h2>Así se ve involucrarse en un negocio</h2></div>
-<p class="story-lead">Entendemos el negocio, creamos contenido y campañas, y medimos lo que pasa. Esto es lo que hemos hecho con algunos clientes.</p>
-<article class="chap" data-pts="77,1410,4686,6041,6343,7151,7836,8156,8538,8648,8739,8842,8847">
-<div class="chap-info">
-<div class="chap-top"><span class="chap-no">01</span><span class="chap-tag">Contenido orgánico</span></div>
-<h3>Asfalmix</h3>
-<p class="chap-do">Un producto técnico explicado simple: asfalto en frío para baches, con preguntas y respuestas, pruebas en terreno y mucha cancha. Contenido que enseña y que la gente comparte.</p>
-<div class="chap-kpis"><div class="chap-kpi main"><b class="res-num" data-to="115" data-pre="×" data-suf="" data-dec="0">×0</b><span>de 77 a 8.847 seguidores en Instagram</span></div><div class="chap-kpi"><b class="res-num" data-to="587" data-pre="" data-suf=" mil" data-dec="0">0 mil</b><span>reproducciones en un solo reel</span></div></div>
-<svg class="res-chart" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"></svg>
-</div>
-<div class="chap-reels"><div class="reel" tabindex="0" role="button" aria-label="Ver Dónde se trabaja" data-type="video" data-src="media/asfalmix-donde-se-trabaja.mp4" data-title="Dónde se trabaja" data-sub="Asfalmix"><video muted loop playsinline preload="metadata" src="media/asfalmix-donde-se-trabaja.mp4"></video><span class="reel-cap">Dónde se trabaja</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Pregunta y respuesta" data-type="video" data-src="media/asfalmix-pregunta-6.mp4" data-title="Pregunta y respuesta" data-sub="Asfalmix"><video muted loop playsinline preload="metadata" src="media/asfalmix-pregunta-6.mp4"></video><span class="reel-cap">Pregunta y respuesta</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Test de residuos" data-type="video" data-src="media/asfalmix-test-residuos.mp4" data-title="Test de residuos" data-sub="Asfalmix"><video muted loop playsinline preload="metadata" src="media/asfalmix-test-residuos.mp4"></video><span class="reel-cap">Test de residuos</span></div></div>
-</article>
-<article class="chap" data-pts="1500,1586,1700,1790,1843,1891,1940,2017,2096,2232,2300,2348,2385">
-<div class="chap-info">
-<div class="chap-top"><span class="chap-no">02</span><span class="chap-tag">Contenido + Meta Ads</span></div>
-<h3>MDM Global Trading</h3>
-<p class="chap-do">Diego De La Puente quería exponer su marca de importaciones desde China. Combinamos contenido creativo con campañas de interacción: más reconocimiento y un flujo constante de oportunidades comerciales.</p>
-<div class="chap-kpis"><div class="chap-kpi main"><b class="res-num" data-to="59" data-pre="+" data-suf="%" data-dec="0">+0%</b><span>de 1.500 a 2.385 seguidores en Instagram</span></div><div class="chap-kpi"><b class="res-num" data-to="480" data-pre="+" data-suf="" data-dec="0">+0</b><span>leads generados</span></div><div class="chap-kpi"><b class="res-num" data-to="290000" data-pre="+" data-suf="" data-dec="0">+0</b><span>personas alcanzadas</span></div></div>
-<svg class="res-chart" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"></svg>
-</div>
-<div class="chap-reels"><div class="reel" tabindex="0" role="button" aria-label="Ver Pasteles" data-type="video" data-src="media/mdm-pasteles-final.mp4" data-title="Pasteles" data-sub="MDM Global Trading"><video muted loop playsinline preload="metadata" src="media/mdm-pasteles-final.mp4"></video><span class="reel-cap">Pasteles</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Ropa lisa · Parte 1" data-type="video" data-src="media/mdm-ropa-lisa.mp4" data-title="Ropa lisa · Parte 1" data-sub="MDM Global Trading"><video muted loop playsinline preload="metadata" src="media/mdm-ropa-lisa.mp4"></video><span class="reel-cap">Ropa lisa · Parte 1</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Respuesta 1" data-type="video" data-src="media/mdm-respuesta-1.mp4" data-title="Respuesta 1" data-sub="MDM Global Trading"><video muted loop playsinline preload="metadata" src="media/mdm-respuesta-1.mp4"></video><span class="reel-cap">Respuesta 1</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver No tengas miedo de equivocarte" data-type="video" data-src="media/mdm-amsterdam-recap.mp4" data-title="No tengas miedo de equivocarte" data-sub="MDM Global Trading"><video muted loop playsinline preload="metadata" src="media/mdm-amsterdam-recap.mp4"></video><span class="reel-cap">No tengas miedo de equivocarte</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Diego De La Puente" data-type="img" data-src="media/case-2.jpeg" data-title="Diego De La Puente" data-sub="MDM Global Trading"><img loading="lazy" alt="Diego De La Puente" src="media/case-2.jpeg"><span class="reel-cap">Diego De La Puente</span></div></div>
-</article>
-<article class="chap">
-<div class="chap-info">
-<div class="chap-top"><span class="chap-no">03</span><span class="chap-tag">Meta Ads</span></div>
-<h3>Trax Tires</h3>
-<p class="chap-do">Tienda de llantas, neumáticos y suspensión 4x4 con baja demanda y ventas estancadas. Con campañas en Meta Ads y creatividades a medida, hoy es referente en su rubro y recibe clientes nuevos todos los meses.</p>
-<div class="chap-kpis"><div class="chap-kpi main"><b class="res-num" data-to="380" data-pre="+" data-suf="%" data-dec="0">+0%</b><span>incremento de ventas en 2025</span></div><div class="chap-kpi"><b class="res-num" data-to="4000" data-pre="+" data-suf="" data-dec="0">+0</b><span>leads totales generados</span></div><div class="chap-kpi"><b>2023</b><span>campañas activas desde</span></div></div>
-
-</div>
-<div class="chap-reels"><div class="reel" tabindex="0" role="button" aria-label="Ver El equipo de Trax" data-type="img" data-src="media/case-1.jpeg" data-title="El equipo de Trax" data-sub="Trax Tires"><img loading="lazy" alt="El equipo de Trax" src="media/case-1.jpeg"><span class="reel-cap">El equipo de Trax</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Triple pack promo" data-type="video" data-src="media/pf-1.mp4" data-title="Triple pack promo" data-sub="Trax Tires · Meta Ads"><video muted loop playsinline preload="metadata" src="media/pf-1.mp4"></video><span class="reel-cap">Triple pack promo</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Triple pack promo" data-type="video" data-src="media/pf-5.mp4" data-title="Triple pack promo" data-sub="Trax Tires · Meta Ads"><video muted loop playsinline preload="metadata" src="media/pf-5.mp4"></video><span class="reel-cap">Triple pack promo</span></div></div>
-</article>
-<article class="chap">
-<div class="chap-info">
-<div class="chap-top"><span class="chap-no">04</span><span class="chap-tag">Meta Ads</span></div>
+<div class="section-head"><h2>Resultados que hablan por sí solos</h2></div>
+<div class="out-grid">
+<article class="out-card">
+<div class="out-photo"><img loading="lazy" alt="Pistachos RBS" src="media/case-3.jpeg"><span class="out-tag">Meta Ads</span></div>
+<div class="out-body">
 <h3>Pistachos RBS</h3>
-<p class="chap-do">Había que vender toda la cosecha antes de que perdiera valor. Campañas en Meta Ads orientadas a ventas por WhatsApp: la producción completa se liquidó en solo 3 semanas.</p>
-<div class="chap-kpis"><div class="chap-kpi main"><b class="res-num" data-to="100" data-pre="" data-suf="%" data-dec="0">0%</b><span>del stock vendido</span></div><div class="chap-kpi"><b class="res-num" data-to="3" data-pre="" data-suf="" data-dec="0">0</b><span>semanas para venderlo todo</span></div><div class="chap-kpi"><b class="res-num" data-to="260" data-pre="+" data-suf="" data-dec="0">+0</b><span>leads</span></div></div>
-
+<div class="out-res"><b class="res-num" data-to="100" data-pre="" data-suf="%">0%</b><span>del stock vendido en 3 semanas</span></div>
+<div class="out-extra">+260 leads por WhatsApp</div>
+<dl><div><dt>El reto</dt><dd>Vender toda la cosecha antes de que perdiera valor.</dd></div><div><dt>Lo que hicimos</dt><dd>Campañas en Meta Ads orientadas a ventas por WhatsApp.</dd></div></dl>
 </div>
-<div class="chap-reels"><div class="reel" tabindex="0" role="button" aria-label="Ver Cosecha 2026" data-type="img" data-src="media/case-3.jpeg" data-title="Cosecha 2026" data-sub="Pistachos RBS"><img loading="lazy" alt="Cosecha 2026" src="media/case-3.jpeg"><span class="reel-cap">Cosecha 2026</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Cosecha 2026" data-type="img" data-src="media/pf-8.jpeg" data-title="Cosecha 2026" data-sub="Pistachos RBS · Meta Ads"><img loading="lazy" alt="Cosecha 2026" src="media/pf-8.jpeg"><span class="reel-cap">Cosecha 2026</span></div></div>
 </article>
-<div class="more">
-<h3>Y más proyectos</h3>
-<div class="chap-reels"><div class="reel" tabindex="0" role="button" aria-label="Ver Pro tip ambulancia" data-type="video" data-src="media/lma-chicureo-ambulancia.mp4" data-title="Pro tip ambulancia" data-sub="La Mediagencia"><video muted loop playsinline preload="metadata" src="media/lma-chicureo-ambulancia.mp4"></video><span class="reel-cap">Pro tip ambulancia</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver People experience · Resumen" data-type="video" data-src="media/lma-people-experience.mp4" data-title="People experience · Resumen" data-sub="La Mediagencia"><video muted loop playsinline preload="metadata" src="media/lma-people-experience.mp4"></video><span class="reel-cap">People experience · Resumen</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Construcción terrario" data-type="video" data-src="media/pf-4.mp4" data-title="Construcción terrario" data-sub="Terratepuy"><video muted loop playsinline preload="metadata" src="media/pf-4.mp4"></video><span class="reel-cap">Construcción terrario</span></div><div class="reel" tabindex="0" role="button" aria-label="Ver Terrario temático" data-type="img" data-src="media/pf-6.jpeg" data-title="Terrario temático" data-sub="Terratepuy"><img loading="lazy" alt="Terrario temático" src="media/pf-6.jpeg"><span class="reel-cap">Terrario temático</span></div></div>
+<article class="out-card">
+<div class="out-photo"><img loading="lazy" alt="Trax Tires" src="media/case-1.jpeg"><span class="out-tag">Meta Ads</span></div>
+<div class="out-body">
+<h3>Trax Tires</h3>
+<div class="out-res"><b class="res-num" data-to="380" data-pre="+" data-suf="%">+0%</b><span>más ventas en 2025</span></div>
+<div class="out-extra">+4.000 leads desde 2023</div>
+<dl><div><dt>El reto</dt><dd>Baja demanda y ventas estancadas en un rubro competitivo.</dd></div><div><dt>Lo que hicimos</dt><dd>Campañas en Meta Ads y creatividades a medida, activas desde 2023.</dd></div></dl>
+</div>
+</article>
+<article class="out-card">
+<div class="out-photo"><img loading="lazy" alt="MDM Global Trade" src="media/case-2.jpeg"><span class="out-tag">Contenido + Meta Ads</span></div>
+<div class="out-body">
+<h3>MDM Global Trade</h3>
+<div class="out-res"><b class="res-num" data-to="480" data-pre="+" data-suf="">+0</b><span>leads generados</span></div>
+<div class="out-extra">Flujo constante de oportunidades comerciales</div>
+<dl><div><dt>El reto</dt><dd>Darse a conocer en importaciones desde China.</dd></div><div><dt>Lo que hicimos</dt><dd>Contenido creativo y campañas de interacción.</dd></div></dl>
+</div>
+</article>
 </div>
 </div>
 </section>
@@ -3411,15 +3470,16 @@ a[href="#portafolio"]{ display:none !important; }
   function prog(){ var h=document.documentElement,m=h.scrollHeight-h.clientHeight; bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'; }
   addEventListener('scroll',prog,{passive:true}); addEventListener('resize',prog); prog();
 
+  document.querySelectorAll('.wall-track').forEach(function(tr){ if(tr.dataset.cl) return; tr.dataset.cl='1'; [].slice.call(tr.children).forEach(function(c){ var k=c.cloneNode(true); k.setAttribute('aria-hidden','true'); k.setAttribute('tabindex','-1'); var v=k.querySelector('video'); if(v) v.setAttribute('preload','none'); tr.appendChild(k); }); });
   var hasIO='IntersectionObserver' in window;
   var rio=(hasIO&&!reduce)?new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('fx-in'); rio.unobserve(e.target); } }); },{threshold:.1,rootMargin:'0px 0px -5% 0px'}):null;
   var vio=hasIO?new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){}); } else if(v.pause){ v.pause(); } }); },{threshold:.15}):null;
   function prep(){
-    if(rio) document.querySelectorAll('.pf-item,.case-card,.cert-card,.testi-card,.service-card,.stat').forEach(function(el,i){
+    if(rio) document.querySelectorAll('.pf-item,.case-card,.out-card,.cert-card,.testi-card,.service-card,.stat').forEach(function(el,i){
       if(el.dataset.fx) return; el.dataset.fx='1'; el.style.setProperty('--d',((i%4)*0.09)+'s'); el.classList.add('fx-pre'); rio.observe(el);
     });
     if(vio) document.querySelectorAll('#portafolio video').forEach(function(v){ if(v.dataset.fxv) return; v.dataset.fxv='1'; v.muted=true; v.preload='none'; v.removeAttribute('autoplay'); try{v.pause();}catch(x){} });
-    document.querySelectorAll('.reel video').forEach(function(v){ if(v.dataset.fxv) return; v.dataset.fxv='1'; v.muted=true; vio.observe(v); });
+    document.querySelectorAll('.reel video, .svc-bg').forEach(function(v){ if(v.dataset.fxv) return; v.dataset.fxv='1'; v.muted=true; vio.observe(v); });
   }
   function boot(){ prep(); [600,1800,4000].forEach(function(ms){ setTimeout(prep,ms); }); setTimeout(function(){ document.querySelectorAll('.fx-pre').forEach(function(e){ e.classList.add('fx-in'); }); },6000); }
   if(document.readyState==='complete') boot(); else addEventListener('load',boot);
@@ -3445,7 +3505,7 @@ a[href="#portafolio"]{ display:none !important; }
     requestAnimationFrame(step);
   }
   drawCharts();
-  if(hasIO){ var cio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.querySelectorAll('.res-num').forEach(countUp); e.target.classList.add('fx-in'); cio.unobserve(e.target); } }); },{threshold:.35}); document.querySelectorAll('.res-card,.chap').forEach(function(c){ cio.observe(c); }); }
+  if(hasIO){ var cio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.querySelectorAll('.res-num').forEach(countUp); e.target.classList.add('fx-in'); cio.unobserve(e.target); } }); },{threshold:.35}); document.querySelectorAll('.res-card,.chap,.out-card').forEach(function(c){ cio.observe(c); }); }
   else document.querySelectorAll('.res-num').forEach(countUp);
 
   /* filtros del portafolio por cliente */
@@ -3466,7 +3526,7 @@ a[href="#portafolio"]{ display:none !important; }
   function reset(t){ t.classList.remove('fx-tilt'); t.style.transform=''; }
   document.addEventListener('mousemove',function(e){
     if(!fine||reduce||editing()) return;
-    var t=e.target.closest?e.target.closest('.pf-item,.case-card,.reel'):null;
+    var t=e.target.closest?e.target.closest('.pf-item,.case-card,.out-card'):null;
     if(cur&&cur!==t) reset(cur);
     cur=t; if(!t) return;
     var r=t.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
@@ -3496,8 +3556,8 @@ a[href="#portafolio"]{ display:none !important; }
     cap.innerHTML=''; if(tt){ cap.appendChild(document.createTextNode(tt)); } if(ss){ var sm=document.createElement('small'); sm.textContent=ss; cap.appendChild(sm); }
   }
   function openLb(item){
-    var scope=item.classList.contains('reel')?(item.closest('.chap-reels')||document):document.getElementById('pfMasonry'); list=[].slice.call(scope.querySelectorAll('.reel,.pf-item')).filter(function(x){ return mediaOf(x); });
-    var i=list.indexOf(item); if(i<0) return; lb.classList.add('open'); document.body.style.overflow='hidden'; show(i);
+    var scope=item.classList.contains('reel')?(item.closest('#trabajo')||document):document.getElementById('pfMasonry'); var seen={}; list=[].slice.call(scope.querySelectorAll('.reel,.pf-item')).filter(function(x){ var m=mediaOf(x); if(!m||seen[m.src]) return false; seen[m.src]=1; return true; });
+    var i=-1; list.forEach(function(x,k){ var a=mediaOf(x), b=mediaOf(item); if(a&&b&&a.src===b.src) i=k; }); if(i<0) return; lb.classList.add('open'); document.body.style.overflow='hidden'; show(i);
   }
   function closeLb(){ lb.classList.remove('open'); stage.innerHTML=''; document.body.style.overflow=''; }
   document.addEventListener('click',function(e){
