@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T22:18:51.000+00:00",
+  "updated_at": "2026-12-15T22:24:23.000+00:00",
   "data": {
     "media": {
       "pf-1": {
@@ -101,6 +101,22 @@
       "pfx-lma-people": {
         "type": "video",
         "url": "media/lma-people-experience.mp4"
+      },
+      "pfx-asfalmix-donde": {
+        "type": "video",
+        "url": "media/asfalmix-donde-se-trabaja.mp4"
+      },
+      "pfx-mdm-pasteles": {
+        "type": "video",
+        "url": "media/mdm-pasteles-ciudadano.mp4"
+      },
+      "pfx-mdm-ropa-lisa": {
+        "type": "video",
+        "url": "media/mdm-ropa-lisa.mp4"
+      },
+      "pfx-mdm-respuesta": {
+        "type": "video",
+        "url": "media/mdm-respuesta-1.mp4"
       }
     },
     "edit-3": "Inicio",
@@ -337,6 +353,54 @@
           "tag": "Contenido orgánico",
           "title": "PREGUNTA Y RESPUESTA",
           "subtitle": "ASFALMIX"
+        },
+        {
+          "mediaKey": "pfx-mdm-respuesta",
+          "ratio": "portrait",
+          "cat": "brand",
+          "first": true,
+          "tagKey": "pfx-mdm-respuesta-tag",
+          "titleKey": "pfx-mdm-respuesta-title",
+          "subKey": "pfx-mdm-respuesta-sub",
+          "tag": "Contenido orgánico",
+          "title": "RESPUESTA 1",
+          "subtitle": "MDM GLOBAL TRADING"
+        },
+        {
+          "mediaKey": "pfx-mdm-ropa-lisa",
+          "ratio": "portrait",
+          "cat": "brand",
+          "first": true,
+          "tagKey": "pfx-mdm-ropa-lisa-tag",
+          "titleKey": "pfx-mdm-ropa-lisa-title",
+          "subKey": "pfx-mdm-ropa-lisa-sub",
+          "tag": "Contenido orgánico",
+          "title": "ROPA LISA · PARTE 1",
+          "subtitle": "MDM GLOBAL TRADING"
+        },
+        {
+          "mediaKey": "pfx-mdm-pasteles",
+          "ratio": "portrait",
+          "cat": "brand",
+          "first": true,
+          "tagKey": "pfx-mdm-pasteles-tag",
+          "titleKey": "pfx-mdm-pasteles-title",
+          "subKey": "pfx-mdm-pasteles-sub",
+          "tag": "Contenido orgánico",
+          "title": "PASTELES · CIUDADANO",
+          "subtitle": "MDM GLOBAL TRADING"
+        },
+        {
+          "mediaKey": "pfx-asfalmix-donde",
+          "ratio": "portrait",
+          "cat": "brand",
+          "first": true,
+          "tagKey": "pfx-asfalmix-donde-tag",
+          "titleKey": "pfx-asfalmix-donde-title",
+          "subKey": "pfx-asfalmix-donde-sub",
+          "tag": "Contenido orgánico",
+          "title": "DÓNDE SE TRABAJA",
+          "subtitle": "ASFALMIX"
         }
       ],
       "removed": [
@@ -368,6 +432,18 @@
     "edit-915": "Google Ads Search Certification",
     "edit-916": "Google",
     "edit-910": "Respaldo",
-    "edit-911": "Certificaciones"
+    "edit-911": "Certificaciones",
+    "pfx-asfalmix-donde-tag": "Contenido orgánico",
+    "pfx-asfalmix-donde-title": "DÓNDE SE TRABAJA",
+    "pfx-asfalmix-donde-sub": "ASFALMIX",
+    "pfx-mdm-pasteles-tag": "Contenido orgánico",
+    "pfx-mdm-pasteles-title": "PASTELES · CIUDADANO",
+    "pfx-mdm-pasteles-sub": "MDM GLOBAL TRADING",
+    "pfx-mdm-ropa-lisa-tag": "Contenido orgánico",
+    "pfx-mdm-ropa-lisa-title": "ROPA LISA · PARTE 1",
+    "pfx-mdm-ropa-lisa-sub": "MDM GLOBAL TRADING",
+    "pfx-mdm-respuesta-tag": "Contenido orgánico",
+    "pfx-mdm-respuesta-title": "RESPUESTA 1",
+    "pfx-mdm-respuesta-sub": "MDM GLOBAL TRADING"
   }
 }
