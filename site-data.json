@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T22:12:00.000+00:00",
+  "updated_at": "2026-12-15T22:18:51.000+00:00",
   "data": {
     "media": {
       "pf-1": {
@@ -117,7 +117,7 @@
     "edit-14": "algunas marcas que confiaron en nosotros",
     "edit-15": "Testimonios",
     "edit-16": "¿Listo para potenciar tu negocio?",
-    "edit-17": "Tu negocio ya anda.<div>Hagamos que<br><div><div><span class=\"accent\">destaque.</span></div></div></div>",
+    "edit-17": "Marca la diferencia<div>en <span class=\"accent\">digital.</span></div>",
     "edit-18": "Resultados que hablan por sí solos",
     "edit-19": "Servicios",
     "edit-20": "Lo que dicen nuestros clientes",
@@ -127,7 +127,7 @@
     "edit-24": "pistachos rbs",
     "edit-25": "Contenido digital",
     "edit-26": "PUBLICIDAD DIGITAL",
-    "edit-31": "<strong style=\"color:var(--text)\">Marca la diferencia en digital.</strong> Nos involucramos en tu negocio para descubrir qué lo hace único y construir una marca que tus clientes prefieran. Hacemos marketing digital de verdad: estrategia, contenido y publicidad en tus redes, con planificación y constancia. Tú manejas la empresa, nosotros tu comunicación digital.",
+    "edit-31": "Nos involucramos en tu negocio para construir una marca que tus clientes prefieran.",
     "edit-33": "Ver casos de éxito →",
     "edit-34": "<span class=\"tag-dot\"><svg fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\" width=\"14\"><path d=\"M12 12c-2-2.5-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.5 6-4zm0 0c2 2.5 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.5-6 4z\"></path></svg></span> Meta Ads",
     "edit-35": "<span class=\"tag-dot\"><svg fill=\"none\" height=\"14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.8\" viewBox=\"0 0 24 24\" width=\"14\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><circle cx=\"12\" cy=\"12\" r=\"5\"></circle><circle cx=\"12\" cy=\"12\" r=\"1.2\"></circle></svg></span> Google Ads",
@@ -364,8 +364,10 @@
     "edit-900": "Branding",
     "edit-901": "Construimos una marca con personalidad propia: identidad, mensaje y tono que te diferencian de la competencia y hacen que tus clientes te prefieran.",
     "edit-913": "Facebook Ads 2026 | Marketing Using Facebook AI",
-    "edit-914": "Center of Education and Leadership US · Abril 2026",
+    "edit-914": "Center of Education and Leadership US",
     "edit-915": "Google Ads Search Certification",
-    "edit-916": "Google · Diciembre 2026"
+    "edit-916": "Google",
+    "edit-910": "Respaldo",
+    "edit-911": "Certificaciones"
   }
 }
