@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orizon Media · Marca tu diferencia en digital</title>
+<meta name="description" content="Estudio creativo de marketing digital: dirección creativa, contenido y publicidad en redes.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../media/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--bg2:#152229;--teal:#06e3c4;--white:#fff;--paper:#f3f7f7;--mist:#a7b6ba;--soft:#4a5a60;--line:#dbe5e5;--pad:clamp(22px,6vw,88px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--white);font:400 17px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,60px)}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+section{padding:clamp(80px,10vw,140px) var(--pad)}
+.wrap{max-width:1180px;margin:0 auto}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:end;margin-bottom:64px}
+.head h2::before{content:"";display:block;width:44px;height:4px;background:var(--teal);margin-bottom:24px}
+.head p{color:var(--mist);max-width:440px}
+.light{background:var(--white);color:var(--bg)}
+.light .head p{color:var(--soft)}
+.btn{display:inline-block;background:var(--teal);color:var(--bg);font-weight:600;font-size:15px;padding:15px 26px;border-radius:8px;border:1px solid var(--teal);transition:background .2s,color .2s}
+.btn:hover{background:var(--white);border-color:var(--white)}
+.btn.ghost{background:none;color:var(--white);border-color:rgba(255,255,255,.28)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal)}
+header{position:fixed;inset:0 0 auto;z-index:9;height:72px;display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad);background:var(--bg);border-bottom:1px solid rgba(255,255,255,.08)}
+header .logo{width:auto;height:40px}
+header nav{display:flex;align-items:center;gap:34px;font-size:14px;height:100%}
+header nav a:not(.btn){color:var(--mist);height:100%;display:flex;align-items:center;border-bottom:2px solid transparent;border-top:2px solid transparent}
+header nav a:not(.btn):hover{color:var(--white)}
+header nav a.on:not(.btn){color:var(--white);border-bottom-color:var(--teal)}
+header .btn{padding:9px 18px;font-size:14px}
+
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:center;position:relative;padding-top:110px;padding-bottom:90px}
+.hero h1{font-size:clamp(42px,6.2vw,92px);letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--teal);display:block}
+.hero p{color:var(--mist);font-size:19px;max-width:520px;margin:28px 0 36px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;height:min(68vh,620px);grid-template-rows:minmax(0,1fr);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.col{display:flex;flex-direction:column;gap:14px;animation:drift 26s ease-in-out infinite alternate}
+.col:nth-child(3){animation-duration:32s;animation-delay:-9s}
+.col:nth-child(2){animation:none;justify-content:center}
+.ghostpost{flex:none;border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:10px;background:#11181f}
+.ghostpost i{display:block;background:#1d272f;border-radius:6px}
+.ghostpost i:nth-child(1){width:18px;height:18px;border-radius:50%;margin-bottom:8px}
+.ghostpost i:nth-child(2){aspect-ratio:4/5}
+.ghostpost i:nth-child(3){height:6px;width:70%;margin-top:9px}
+.mine{flex:none;border:2px solid var(--teal);border-radius:14px;overflow:hidden;aspect-ratio:9/15;box-shadow:0 0 70px rgba(6,227,196,.42);background:var(--bg2);transform:scale(1.28);position:relative;z-index:1;margin-block:34px}
+@keyframes drift{from{transform:translateY(-20px)}to{transform:translateY(-190px)}}
+.down{position:absolute;left:var(--pad);bottom:26px;display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mist)}
+.down i{width:1px;height:42px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.down i::after{content:"";position:absolute;left:0;top:0;width:1px;height:18px;background:var(--teal);animation:fall 1.8s ease-in-out infinite}
+@keyframes fall{from{transform:translateY(-18px)}to{transform:translateY(42px)}}
+
+.services{list-style:none;border-top:1px solid var(--line)}
+.services li{display:grid;grid-template-columns:56px minmax(0,5fr) minmax(0,5fr) minmax(0,4fr);gap:28px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+.services svg{width:56px;height:56px;padding:14px;border-radius:14px;background:var(--bg);color:var(--teal);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.services h3{font-size:clamp(22px,2.2vw,30px)}
+.services p{color:var(--soft)}
+.services span{font-size:14px;color:var(--soft);line-height:1.9}
+
+.path{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);position:relative;counter-reset:s}
+.path::before,.path::after{content:"";position:absolute;left:0;top:23px;height:2px;background:rgba(255,255,255,.14);width:100%}
+.path::after{background:var(--teal);width:var(--p,0%);transition:width .25s linear}
+.path li{position:relative;z-index:1;padding-right:26px;counter-increment:s}
+.path li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--bg);border:2px solid rgba(255,255,255,.2);font-weight:600;margin-bottom:26px;transition:background .3s,border-color .3s,color .3s}
+.path li.on::before{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.path h3{font-size:22px;margin-bottom:10px}
+.path p{font-size:15px;color:var(--mist)}
+.result{margin-top:56px;border:1px solid rgba(6,227,196,.35);border-radius:16px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.result b{font-size:clamp(20px,2.4vw,30px);font-weight:600;letter-spacing:-.02em}
+.result b span{color:var(--teal)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}
+.tabs button{font:500 15px Sora,system-ui,sans-serif;background:none;border:1px solid var(--line);border-radius:8px;padding:12px 20px;cursor:pointer;color:var(--soft)}
+.tabs button:hover{border-color:var(--bg);color:var(--bg)}
+.tabs button[aria-selected="true"]{background:var(--bg);border-color:var(--bg);color:var(--teal)}
+.client{display:grid;grid-template-columns:4fr 8fr;gap:56px;align-items:start;background:var(--paper);border-radius:20px;padding:clamp(24px,4vw,52px)}
+.client[hidden]{display:none}
+.client h3{font-size:clamp(28px,3vw,40px);margin-bottom:18px}
+.client p{color:var(--soft)}
+.client p.note{margin-top:24px;color:var(--bg);font-weight:600;border-left:3px solid var(--teal);padding-left:16px}
+.media{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.media>div{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#dfe8e8}
+
+.quotes blockquote{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,5vw,80px);border-top:1px solid rgba(255,255,255,.14);padding:48px 0}
+.quotes footer{display:flex;gap:16px;align-items:start}
+.quotes footer img{width:60px;height:60px;border-radius:50%;object-fit:contain;background:#eef4f4;flex:none}
+.quotes footer img.dark{background:var(--bg)}
+.quotes cite{display:block;font-style:normal;font-weight:600}
+.quotes small{font-size:14px;color:var(--mist)}
+.quotes .q{font-size:clamp(18px,1.7vw,23px);line-height:1.6}
+.quotes .q p+p{margin-top:14px}
+.quotes{background:var(--bg2)}
+
+.certs{padding-block:80px}
+.certs .wrap{display:grid;grid-template-columns:5fr 7fr;gap:40px}
+.certs h3{font-size:28px}
+.certs ul{list-style:none}
+.certs li{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px}
+.certs li span{color:var(--soft);text-align:right}
+
+.end{background:var(--teal);color:var(--bg)}
+.end h2{font-size:clamp(40px,6.6vw,96px);max-width:12ch}
+.end p{max-width:460px;margin:28px 0 34px;font-size:19px}
+.end .btn{background:var(--bg);border-color:var(--bg);color:var(--white)}
+.end .btn:hover{background:var(--white);color:var(--bg)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px var(--pad);font-size:13px;color:var(--mist)}
+
+@media(max-width:900px){
+ body{font-size:16px}
+ header nav a:not(.btn){display:none}
+ .hero{grid-template-columns:minmax(0,1fr);padding-top:110px;gap:44px}
+ .feed{height:420px}
+ .mine{aspect-ratio:9/15}
+ .hero{padding-bottom:104px}.down{bottom:22px}
+ .head,.client,.quotes blockquote,.certs .wrap{grid-template-columns:minmax(0,1fr)}
+ .head{margin-bottom:44px}
+ .services li{grid-template-columns:56px minmax(0,1fr);gap:10px 18px}
+ .services li p,.services li span{grid-column:2}
+ .path{grid-template-columns:minmax(0,1fr);gap:34px}
+ .path::before,.path::after{left:23px;top:0;width:2px;height:100%}
+ .path::after{height:var(--p,0%);transition:height .25s linear}
+ .path li{padding:0 0 0 70px}
+ .path li::before{position:absolute;left:0;top:0}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;margin-bottom:24px;padding-bottom:6px}.tabs button{flex:none}
+ .client{gap:30px;padding:24px 18px}
+ .media{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.media>div{flex:0 0 66%;scroll-snap-align:start}
+ .certs li{flex-direction:column;gap:2px}.certs li span{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <a href="#inicio" aria-label="Orizon Media, inicio"><img class="logo" src="../media/logo.png" alt="Orizon Media"></a>
+ <nav><a href="#servicios">Servicios</a><a href="#proceso">Cómo lo hacemos</a><a href="#clientes">Clientes</a><a href="#testimonios">Testimonios</a><a class="btn wa" data-msg="Hola Orizon, quiero conversar sobre mi marca." href="#">Escríbenos</a></nav>
+</header>
+<main>
+<section class="hero" id="inicio">
+ <div>
+  <h1>Marca tu diferencia <em>en digital.</em></h1>
+  <p>Somos un estudio creativo de marketing digital. Definimos la dirección de tu marca, creamos su contenido y lo llevamos a tu público con publicidad en redes.</p>
+  <div class="acts"><a class="btn" href="#servicios">Ver qué hacemos</a><a class="btn ghost wa" data-msg="Hola Orizon, quiero conversar sobre mi marca." href="#">Hablemos</a></div>
+ </div>
+ <div class="feed" role="img" aria-label="Entre publicaciones iguales, una se distingue">
+  <div class="col"><div class="ghostpost"><i></i><i></i><i></i></div><div class="ghostpost"><i></i><i></i><i></i></div><div class="ghostpost"><i></i><i></i><i></i></div><div class="ghostpost"><i></i><i></i><i></i></div><div class="ghostpost"><i></i><i></i><i></i></div></div>
+  <div class="col"><div class="ghostpost"><i></i><i></i><i></i></div><div class="mine"><video muted loop playsinline preload="none" poster="../nueva/m/mdm-pasteles-final.jpg" data-src="../nueva/m/mdm-pasteles-final.mp4"></video></div><div class="ghostpost"><i></i><i></i><i></i></div></div>
+  <div class="col"><div class="ghostpost"><i></i><i></i><i></i></div><div class="ghostpost"><i></i><i></i><i></i></div><div class="ghostpost"><i></i><i></i><i></i></div><div class="ghostpost"><i></i><i></i><i></i></div><div class="ghostpost"><i></i><i></i><i></i></div></div>
+ </div>
+ <a class="down" href="#servicios"><i></i>Desliza para conocernos</a>
+</section>
+
+<section class="light" id="servicios">
+ <div class="wrap">
+  <div class="head"><h2>Qué hacemos por tu marca</h2><p>Cuatro servicios que funcionan juntos. Puedes encargarnos todo o partir por lo que más necesitas.</p></div>
+  <ul class="services">
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg><h3>Dirección creativa</h3><p>La idea y el criterio que ordenan todo lo que publica tu marca.</p><span>Concepto<br>Voz y estilo<br>Estrategia</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg><h3>Contenido para redes</h3><p>Videos y piezas pensados para la pantalla del celular.</p><span>Planificación<br>Grabación y edición<br>Diseño</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l9 5V5l-9 5H3zM19 9a4 4 0 0 1 0 6M7 14l1.5 6H11l-1-6"/></svg><h3>Publicidad digital</h3><p>Campañas para llegar a las personas que te interesan. La pauta se paga directo a la plataforma.</p><span>Meta Ads<br>Google Ads<br>Ajustes contigo</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg><h3>Branding</h3><p>Una identidad que se reconozca dentro y fuera de redes.</p><span>Identidad visual<br>Personalidad de marca</span></li>
+  </ul>
+ </div>
+</section>
+
+<section id="proceso">
+ <div class="wrap">
+  <div class="head"><h2>De una idea a una marca</h2><p>Cada cuenta sigue el mismo orden. Así sabes en qué vamos y por qué.</p></div>
+  <ol class="path">
+   <li><h3>Idea</h3><p>Entendemos qué vendes, a quién y por qué te eligen.</p></li>
+   <li><h3>Concepto</h3><p>Definimos qué quiere decir tu marca y cómo se tiene que sentir.</p></li>
+   <li><h3>Plan</h3><p>Qué se publica, dónde y cuándo.</p></li>
+   <li><h3>Contenido</h3><p>Grabamos y diseñamos con tu gente y tus productos.</p></li>
+   <li><h3>Difusión</h3><p>Publicamos, lo movemos con anuncios y afinamos según la respuesta.</p></li>
+  </ol>
+  <div class="result"><b>El resultado: <span>una marca que se reconoce.</span></b><a class="btn wa" data-msg="Hola Orizon, tengo una idea y quiero conversarla." href="#">Cuéntanos tu idea</a></div>
+ </div>
+</section>
+
+<section class="light" id="clientes">
+ <div class="wrap">
+  <div class="head"><h2>Nuestros clientes</h2><p>Elige una marca para ver lo que hicimos con ella.</p></div>
+  <div class="tabs" role="tablist" aria-label="Clientes"></div>
+  <article class="client" data-name="MDM Global Trade"><div><h3>MDM Global Trade</h3><p>Importar desde China genera muchas preguntas. Ordenamos el mensaje en videos directos, que responden una cosa a la vez y le hablan a quien de verdad lo necesita.</p><p class="note">Más de 60 piezas de contenido.</p></div><div class="media"><div><video muted loop playsinline preload="none" poster="../nueva/m/mdm-pasteles-final.jpg" data-src="../nueva/m/mdm-pasteles-final.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/mdm-respuesta-1.jpg" data-src="../nueva/m/mdm-respuesta-1.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/mdm-ropa-lisa.jpg" data-src="../nueva/m/mdm-ropa-lisa.mp4"></video></div></div></article>
+  <article class="client" data-name="Trax Tires"><div><h3>Trax Tires</h3><p>Una tienda 4x4 que tenía que verse como referente. Trabajamos juntos desde 2023, con creatividades a medida y campañas en Meta Ads bajo una misma línea.</p></div><div class="media"><div><img src="../media/case-1.jpeg" alt="El equipo de Trax Tires" loading="lazy"></div><div><video muted loop playsinline preload="none" poster="../nueva/m/pf-1.jpg" data-src="../nueva/m/pf-1.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/pf-5.jpg" data-src="../nueva/m/pf-5.mp4"></video></div></div></article>
+  <article class="client" data-name="Pistachos RBS"><div><h3>Pistachos RBS</h3><p>Partimos desde cero en redes. Le dimos a la cosecha una imagen propia y un camino corto para pedirla por WhatsApp.</p><p class="note">La cosecha se vendió en 3 semanas.</p></div><div class="media"><div><img src="../media/pf-8.jpeg" alt="Pieza de la cosecha artesanal 2026" loading="lazy"></div><div><img src="../media/case-3.jpeg" alt="Pistachos en el árbol" loading="lazy"></div></div></article>
+  <article class="client" data-name="Asfalmix"><div><h3>Asfalmix</h3><p>Videos grabados en terreno, para mostrar el trabajo y el producto tal como son.</p></div><div class="media"><div><video muted loop playsinline preload="none" poster="../nueva/m/asfalmix-donde-se-trabaja.jpg" data-src="../nueva/m/asfalmix-donde-se-trabaja.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/asfalmix-test-residuos.jpg" data-src="../nueva/m/asfalmix-test-residuos.mp4"></video></div></div></article>
+  <article class="client" data-name="La Mediagencia"><div><h3>La Mediagencia</h3><p>Videos que muestran sus actividades desde adentro.</p></div><div class="media"><div><video muted loop playsinline preload="none" poster="../nueva/m/lma-chicureo-ambulancia.jpg" data-src="../nueva/m/lma-chicureo-ambulancia.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/lma-people-experience.jpg" data-src="../nueva/m/lma-people-experience.mp4"></video></div></div></article>
+  <article class="client" data-name="Terratepuy"><div><h3>Terratepuy</h3><p>Video y piezas para mostrar sus terrarios temáticos.</p></div><div class="media"><div><video muted loop playsinline preload="none" poster="../nueva/m/pf-4.jpg" data-src="../nueva/m/pf-4.mp4"></video></div><div><img src="../media/pf-6.jpeg" alt="Terrario temático" loading="lazy"></div></div></article>
+ </div>
+</section>
+
+<section class="quotes" id="testimonios">
+ <div class="wrap">
+  <div class="head"><h2>Lo que dicen nuestros clientes</h2></div>
+  <blockquote><footer><img src="../media/testi-1.jpeg" alt="" loading="lazy"><div><cite>Pablo Sotomayor</cite><small>CEO, Trax Tires</small></div></footer><div class="q"><p>"Desde que comencé a trabajar con Carlos y su equipo mis ventas mejoraron considerablemente a lo largo de los últimos 2 años.</p><p>No solo entrega buenos resultados, sino que también explica con claridad cada cambio u oportunidad de mejora en cada campaña.</p><p>Estoy tremendamente satisfecho con su calidad como profesional."</p></div></blockquote>
+<blockquote><footer><img class="dark" src="../media/testi-2.jpeg" alt="" loading="lazy"><div><cite>Diego De La Puente</cite><small>CEO, MDM</small></div></footer><div class="q"><p>"He trabajado con mucha gente alrededor del mundo y si puedo destacar dos cosas de Carlos y su equipo, son la profesionalidad y la honestidad.</p><p>Lo que más valoro es que realmente entienden el negocio y saben cómo guiarte. Me ayudaron a enfocar mejor mis servicios de importación desde China, lo que se tradujo en mejores clientes y menos tiempo perdido en consultas que no llegaban a nada.</p><p>Los recomiendo totalmente."</p></div></blockquote>
+<blockquote><footer><img src="../media/testi-3.jpeg" alt="" loading="lazy"><div><cite>Roberto Brusonni</cite><small>Propietario, Pistachos RBS</small></div></footer><div class="q"><p>"Con más de 50 años, pensé que las redes sociales no eran para mí.</p><p>Orizon me acompañó desde cero y el resultado fue increíble: vendí toda mi cosecha en pocas semanas.</p><p>Un equipo que realmente transforma negocios."</p></div></blockquote>
+
+ </div>
+</section>
+
+<section class="light certs">
+ <div class="wrap">
+  <h3>Más de 5 años en marketing digital</h3>
+  <ul><li><b>Facebook Ads 2026 | Marketing Using Facebook AI</b><span>Center of Education and Leadership US, abril 2026</span></li><li><b>Google Ads Search Certification</b><span>Google, diciembre 2026</span></li></ul>
+ </div>
+</section>
+
+<section class="end">
+ <div class="wrap">
+  <h2>Conversemos sobre tu marca.</h2>
+  <p>Cuéntanos qué hace tu empresa y qué quieres que la gente recuerde de ella.</p>
+  <a class="btn wa" data-msg="Hola Orizon, quiero contarles de mi empresa." href="#">Hablemos por WhatsApp</a>
+ </div>
+</section>
+</main>
+<footer class="foot"><span>© 2026 Orizon Media. Todos los derechos reservados.</span><a href="#inicio">Volver arriba</a></footer>
+<script>
+(function(){
+ var d=document,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var WA='56900000000'; // número de ejemplo: reemplazar por el real
+ d.querySelectorAll('a.wa').forEach(function(a){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+
+ function play(v){v.muted=true;if(!v.src)v.src=v.dataset.src;if(!still){var p=v.play();if(p)p.catch(function(){})}}
+ var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(e.target):e.target.pause()})},{threshold:.25});
+ d.querySelectorAll('video').forEach(function(v){vo.observe(v)});
+
+ var tabs=d.querySelector('.tabs'),panels=[].slice.call(d.querySelectorAll('.client'));
+ function pick(n){panels.forEach(function(p,i){p.hidden=i!==n});[].forEach.call(tabs.children,function(b,i){b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1})}
+ panels.forEach(function(p,i){var b=d.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=p.dataset.name;b.onclick=function(){pick(i)};tabs.appendChild(b);p.setAttribute('role','tabpanel')});
+ tabs.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;var n=(([].indexOf.call(tabs.children,d.activeElement)+k)+panels.length)%panels.length;pick(n);tabs.children[n].focus()});
+ pick(0);
+
+ var path=d.querySelector('.path'),steps=path.children,links=d.querySelectorAll('header nav a[href^="#"]:not(.btn)');
+ function scroll(){
+  var r=path.getBoundingClientRect(),h=innerHeight,wide=innerWidth>900;
+  var p=wide?(h*.9-r.top)/(h*.55):(h*.7-r.top)/r.height;p=still?1:Math.max(0,Math.min(1,p));
+  path.style.setProperty('--p',p*100+'%');
+  [].forEach.call(steps,function(s,i){s.classList.toggle('on',p>=i/5+.01)});
+  links.forEach(function(a){var s=d.querySelector(a.getAttribute('href')).getBoundingClientRect();a.classList.toggle('on',s.top<h*.4&&s.bottom>h*.4)});
+ }
+ addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);scroll();
+})();
+</script>
+</body>
+</html>
