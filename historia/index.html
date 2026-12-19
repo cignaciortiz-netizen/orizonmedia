@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orizon Media · Estudio creativo para redes sociales</title>
+<meta name="description" content="Dirección creativa, contenido y publicidad en redes para que tu marca se reconozca.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../media/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#050d22;--navy-2:#0a1a3d;--white:#ffffff;--mist:#a9bbd8;--cyan:#22d3ee;--ink:#07142b;--ink-soft:#40516f;--pad:clamp(20px,5vw,72px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font:400 18px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700;line-height:.96;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(34px,6.4vw,96px);overflow-wrap:break-word}
+h3{font-size:clamp(28px,3vw,44px)}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+section{padding:clamp(80px,11vw,160px) var(--pad)}
+.btn{display:inline-block;background:var(--cyan);color:var(--ink);font-weight:600;font-size:16px;padding:15px 26px;border-radius:6px;white-space:nowrap;transition:background .25s,color .25s}
+.btn:hover{background:var(--white)}
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px var(--pad)}
+header .logo{width:auto;height:46px}
+header nav{display:flex;align-items:center;gap:34px;font-size:15px}
+header nav a:not(.btn){color:var(--mist);transition:color .2s}
+header nav a:not(.btn):hover{color:var(--white)}
+header .btn{padding:10px 18px;font-size:14px}
+
+.hero{padding:150px var(--pad) 0;overflow:hidden}
+.hero h1{font-size:clamp(52px,10.4vw,170px);line-height:.9}
+.hero h1 span{display:block}
+.hero h1 span+span{color:var(--cyan)}
+.hero .under{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:34px 0 56px}
+.hero .under p{max-width:460px;color:var(--mist);font-size:20px}
+.reels{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-inline:calc(var(--pad) * -.4);align-items:start}
+.reels figure,.v{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--navy-2)}
+.reels figure:nth-child(odd){margin-top:56px}
+.reels figure:nth-child(3){margin-top:0}
+.hero .reels{margin-bottom:-90px}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+.reels figure{animation:rise .9s cubic-bezier(.16,1,.3,1) backwards}
+.reels figure:nth-child(2){animation-delay:.07s}.reels figure:nth-child(3){animation-delay:.14s}.reels figure:nth-child(4){animation-delay:.21s}.reels figure:nth-child(5){animation-delay:.28s}
+
+.say{background:var(--white);color:var(--ink);padding-top:clamp(160px,18vw,240px)}
+.say h2{max-width:22ch;font-size:clamp(38px,5.4vw,84px)}
+.say div{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;max-width:1000px;margin-left:auto;color:var(--ink-soft);font-size:20px}
+
+.process{padding-block:0;background:var(--navy)}
+.process .head{padding-top:clamp(80px,11vw,150px)}
+.process .flow{display:grid;grid-template-columns:1fr minmax(0,420px);gap:clamp(30px,8vw,140px);max-width:1240px;margin:0 auto}
+.step{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.step p{color:var(--mist);margin-top:20px;max-width:460px;font-size:20px}
+.js .step h3,.js .step p{transition:opacity .4s}
+.js .step:not(.on) h3,.js .step:not(.on) p{opacity:.28}
+.step h3{font-size:clamp(36px,4.6vw,68px)}
+.step .v{display:none}
+.stage{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.phone{position:relative;height:min(80vh,740px);aspect-ratio:9/17.6;border:9px solid #000;border-radius:44px;background:#000;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.phone video{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.phone video.on{opacity:1}
+
+.work-title{padding-bottom:0}
+.case{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,100px);align-items:center}
+.case p{color:var(--mist);margin-top:24px;max-width:440px}
+.case .note{color:var(--white);border-left:3px solid var(--cyan);padding-left:16px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.trio>:nth-child(2){margin-top:64px}
+
+.bleed{position:relative;padding:0;min-height:100vh;display:flex;align-items:flex-end}
+.bleed>img{position:absolute;inset:0;object-position:50% 28%}
+.bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(7,20,43,.94) 88%)}
+.bleed .text{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:7fr 5fr minmax(0,230px);gap:40px;align-items:end;padding:var(--pad)}
+.bleed p{color:#d5e0f2}
+
+.pista{background:var(--white);color:var(--ink);display:grid;grid-template-columns:7fr 5fr;gap:clamp(30px,6vw,100px);align-items:center}
+.pista .big{aspect-ratio:1;border-radius:14px;overflow:hidden}
+.pista p{color:var(--ink-soft);margin-top:24px;max-width:440px}
+.pista .small{aspect-ratio:5/4;border-radius:14px;overflow:hidden;margin:40px 0 0 -18%;position:relative;width:88%;border:10px solid var(--white)}
+.pista .note{color:var(--ink);font-weight:600}
+
+.more{padding-inline:0;overflow:hidden}
+.more h2{padding:0 var(--pad);margin-bottom:56px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,21vw,310px);gap:14px;overflow-x:auto;padding:0 var(--pad) 24px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-color:var(--cyan) var(--navy-2)}
+.strip figure{scroll-snap-align:start}
+.strip .v{width:100%}
+.strip figcaption{margin-top:12px;font-size:15px;color:var(--mist)}
+
+.svc{background:var(--navy-2);display:grid;grid-template-columns:7fr 4fr;gap:clamp(30px,7vw,110px);align-items:start}
+.svc ul{list-style:none;margin-top:56px}
+.svc li{border-top:1px solid rgba(255,255,255,.18)}
+.svc button{all:unset;cursor:pointer;display:block;width:100%;padding:28px 0}
+.svc button b{display:block;font:700 clamp(30px,4vw,58px)/1 "Familjen Grotesk",sans-serif;letter-spacing:-.03em;transition:color .25s}
+.svc button span{display:block;color:var(--mist);margin-top:10px;max-width:520px}
+.svc button[aria-pressed="true"] b,.svc button:hover b{color:var(--cyan)}
+.svc button:focus-visible{outline:3px solid var(--cyan)}
+.svc .view{position:sticky;top:60px;aspect-ratio:4/5;border-radius:14px;overflow:hidden}
+.svc .view img{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.svc .view img.on{opacity:1}
+
+.clients{background:var(--white);color:var(--ink)}
+.clients blockquote{display:grid;grid-template-columns:4fr 8fr;gap:clamp(24px,5vw,80px);border-top:1px solid #cfd9ea;padding:56px 0}
+.clients h2{margin-bottom:64px}
+.clients footer{display:flex;gap:16px;align-items:start}
+.clients footer img{width:60px;height:60px;border-radius:50%;object-fit:contain;background:#eef2f8;flex:none}
+.clients footer img.dark{background:var(--navy)}
+.clients cite{display:block;font-style:normal;font-weight:600}
+.clients small{font-size:15px;color:var(--ink-soft)}
+.clients .q{font-size:clamp(20px,2vw,28px);line-height:1.4}
+.clients .q p+p{margin-top:14px}
+
+.certs{display:grid;grid-template-columns:5fr 7fr;gap:40px;padding-block:80px}
+.certs h3{font-size:32px}
+.certs ul{list-style:none}
+.certs li{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.certs li span{color:var(--mist);text-align:right}
+
+.end{background:var(--cyan);color:var(--ink)}
+.end h2{font-size:clamp(54px,11vw,180px);line-height:.9;max-width:11ch}
+.end div{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:48px}
+.end p{max-width:460px;font-size:20px}
+.end .btn{background:var(--ink);color:var(--white);font-size:18px;padding:19px 34px}
+.end .btn:hover{background:var(--white);color:var(--ink)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:30px var(--pad);font-size:14px;color:var(--mist)}
+
+.js [data-r]{transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js [data-r]:not(.in){opacity:0;transform:translateY(16px)}
+
+@media(max-width:900px){
+ body{font-size:17px}
+ header nav a:not(.btn){display:none}
+ .hero{padding-top:120px}
+ .hero .under{flex-direction:column;align-items:flex-start}
+ .reels{grid-template-columns:repeat(3,1fr);gap:8px}
+ .reels figure:nth-child(n+4){display:none}
+ .reels figure:nth-child(2){margin-top:0}.reels figure:nth-child(3){margin-top:40px}
+ .hero .reels{margin-bottom:-60px}
+ .say div,.case,.pista,.svc,.certs,.clients blockquote,.bleed .text,.process .flow{grid-template-columns:minmax(0,1fr)}
+ .stage{display:none}
+ .step{min-height:0;padding:44px 0}
+ .step .v{display:block;width:min(300px,82%);margin-top:30px}
+ .js .step:not(.on) h3,.js .step:not(.on) p{opacity:1}
+ .process{padding-bottom:50px}
+ .pista .small{margin-left:0;width:100%;border:0;margin-top:16px}
+ .svc .view{display:none}
+ .certs li{flex-direction:column;gap:2px}.certs li span{text-align:left}
+ .end div{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:360px){header{gap:10px}header .btn{padding:9px 12px}.hero h1{font-size:44px}.end h2{font-size:42px}.btn{white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.story{position:relative;height:850vh;padding:0;background:#050d22}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.scene>img,.scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.scene>img{object-fit:cover;object-position:50% 49.8%;transform-origin:50% 49.8%}
+.scene::after{content:"";position:absolute;inset:auto 0 0;height:18vh;background:linear-gradient(transparent,#050d22);pointer-events:none}
+.cap{position:absolute;left:0;right:0;bottom:7vh;z-index:2;text-align:center;padding:0 22px;opacity:0;pointer-events:none;text-shadow:0 2px 24px rgba(2,8,24,.9)}
+.cap h2{font-size:clamp(34px,4.6vw,68px);letter-spacing:-.025em}
+.cap p{margin:14px auto 0;max-width:520px;color:#c4d6f2;font-size:clamp(16px,1.4vw,20px)}
+.cap.first{top:15vh;bottom:auto;opacity:1}
+.cap.first h1{font-size:clamp(46px,8vw,132px);letter-spacing:-.04em;line-height:.94}
+.cap.first p{max-width:600px;color:#dbe8ff}
+.hint{position:absolute;left:0;right:0;bottom:6vh;z-index:2;text-align:center;font-size:15px;color:#a9bbd8}
+.cap .btn{margin-top:22px;pointer-events:auto;border-radius:99px}
+.cap:not(.on) .btn{visibility:hidden}
+.still.story{height:auto}
+.still .scene{position:relative;height:auto;overflow:visible;padding-top:100vh}
+.still .scene>img,.still .scene canvas{height:100vh}
+.still .cap{position:static;opacity:1!important;padding:48px 22px}
+.still .cap.first{position:absolute;top:15vh}
+.still .hint{display:none}
+@media(max-width:900px){.cap{bottom:9vh}.cap.first{top:14vh}}
+</style>
+</head>
+<body>
+<header>
+ <a href="#inicio" aria-label="Orizon Media, inicio"><img class="logo" src="../media/logo.png" alt="Orizon Media"></a>
+ <nav><a href="#historia">La historia</a><a href="#trabajo">Trabajo</a><a href="#clientes">Clientes</a><a class="btn wa" data-msg="Hola Orizon, quiero conversar sobre mi marca." href="#">Escríbenos</a></nav>
+</header>
+<main>
+<section class="story" id="historia">
+ <div class="scene">
+  <img src="horizonte.jpg" alt="Salar en calma al amanecer, con el horizonte iluminado en cian">
+  <canvas aria-hidden="true"></canvas>
+  <div class="cap first on" id="inicio"><h1>Todo parte con una idea.</h1><p>Somos Orizon, un estudio creativo para redes. Convertimos la idea de tu negocio en una marca que se reconoce.</p></div>
+  <small class="hint">Baja para ver cómo crece</small>
+  <div class="cap"><h2>La idea toma forma.</h2><p>La volvemos un concepto: qué quiere decir tu marca y cómo se tiene que sentir.</p></div>
+  <div class="cap"><h2>Le marcamos un rumbo.</h2><p>Una estrategia: a quién le hablamos, qué le contamos y para qué.</p></div>
+  <div class="cap"><h2>El rumbo se vuelve plan.</h2><p>Qué se publica, dónde y cuándo. Con orden y sin improvisar.</p></div>
+  <div class="cap"><h2>Nace el primer video.</h2><p>La idea ya se puede ver, con tu gente y tus productos.</p></div>
+  <div class="cap"><h2>Después son muchos.</h2><p>Cada uno distinto, todos reconocibles como tuyos.</p></div>
+  <div class="cap"><h2>Y salen a buscar gente.</h2><p>Los anuncios llevan las mejores piezas a quienes les puede interesar.</p></div>
+  <div class="cap"><h2>Todo junto es tu marca.</h2><p>Con personalidad, voz y un estilo propio.</p><a class="btn wa" data-msg="Hola Orizon, tengo una idea y quiero conversarla." href="#">Cuéntanos tu idea</a></div>
+ </div>
+</section>
+
+<section class="case" id="trabajo">
+ <div data-r><h2>MDM Global Trade</h2><p>Importar desde China genera muchas preguntas. Ordenamos el mensaje en videos directos, que responden una cosa a la vez y le hablan a quien de verdad lo necesita.</p><p class="note">Más de 60 piezas de contenido.</p></div>
+ <div class="trio" data-r><div class="v"><video muted loop playsinline preload="none" poster="../nueva/m/mdm-pasteles-final.jpg" data-src="../nueva/m/mdm-pasteles-final.mp4"></video></div><div class="v"><video muted loop playsinline preload="none" poster="../nueva/m/mdm-respuesta-1.jpg" data-src="../nueva/m/mdm-respuesta-1.mp4"></video></div><div class="v"><video muted loop playsinline preload="none" poster="../nueva/m/mdm-ropa-lisa.jpg" data-src="../nueva/m/mdm-ropa-lisa.mp4"></video></div></div>
+</section>
+
+<section class="bleed">
+ <img src="../media/case-1.jpeg" alt="El equipo de Trax Tires en su taller" loading="lazy">
+ <div class="text" data-r><h2>Trax Tires</h2><p>Una tienda 4x4 que tenía que verse como referente. Trabajamos juntos desde 2023, con creatividades a medida y campañas en Meta Ads bajo una misma línea.</p><div class="v"><video muted loop playsinline preload="none" poster="../nueva/m/pf-1.jpg" data-src="../nueva/m/pf-1.mp4"></video></div></div>
+</section>
+
+<section class="pista">
+ <div class="big" data-r><img src="../media/pf-8.jpeg" alt="Pieza para Pistachos RBS: bolsa de la cosecha artesanal 2026" loading="lazy"></div>
+ <div data-r><h2>Pistachos RBS</h2><p>Partimos desde cero en redes. Le dimos a la cosecha una imagen propia y un camino corto para pedirla por WhatsApp.</p><p class="note">La cosecha se vendió en 3 semanas.</p><div class="small"><img src="../media/case-3.jpeg" alt="Pistachos en el árbol" loading="lazy"></div></div>
+</section>
+
+<section class="more">
+ <h2 data-r>Más trabajo del estudio</h2>
+ <div class="strip" tabindex="0" aria-label="Más videos y piezas">
+  <figure><div class="v"><video muted loop playsinline preload="none" poster="../nueva/m/lma-chicureo-ambulancia.jpg" data-src="../nueva/m/lma-chicureo-ambulancia.mp4"></video></div><figcaption>La Mediagencia</figcaption></figure>
+  <figure><div class="v"><video muted loop playsinline preload="none" poster="../nueva/m/asfalmix-test-residuos.jpg" data-src="../nueva/m/asfalmix-test-residuos.mp4"></video></div><figcaption>Asfalmix</figcaption></figure>
+  <figure><div class="v"><img src="../media/pf-6.jpeg" alt="Terrario temático" loading="lazy"></div><figcaption>Terratepuy</figcaption></figure>
+  <figure><div class="v"><video muted loop playsinline preload="none" poster="../nueva/m/lma-people-experience.jpg" data-src="../nueva/m/lma-people-experience.mp4"></video></div><figcaption>La Mediagencia</figcaption></figure>
+  <figure><div class="v"><video muted loop playsinline preload="none" poster="../nueva/m/asfalmix-donde-se-trabaja.jpg" data-src="../nueva/m/asfalmix-donde-se-trabaja.mp4"></video></div><figcaption>Asfalmix</figcaption></figure>
+  <figure><div class="v"><video muted loop playsinline preload="none" poster="../nueva/m/pf-4.jpg" data-src="../nueva/m/pf-4.mp4"></video></div><figcaption>Terratepuy</figcaption></figure>
+  <figure><div class="v"><video muted loop playsinline preload="none" poster="../nueva/m/pf-5.jpg" data-src="../nueva/m/pf-5.mp4"></video></div><figcaption>Trax Tires</figcaption></figure>
+ </div>
+</section>
+
+<section class="svc" id="servicios">
+ <div>
+  <h2 data-r>Lo que puedes encargarnos</h2>
+  <ul>
+   <li><button type="button" aria-pressed="true" data-i="0"><b>Dirección creativa</b><span>La idea y el criterio que ordenan todo lo que publica tu marca.</span></button></li>
+   <li><button type="button" aria-pressed="false" data-i="1"><b>Contenido para redes</b><span>Planificación, grabación, edición y diseño.</span></button></li>
+   <li><button type="button" aria-pressed="false" data-i="2"><b>Publicidad digital</b><span>Campañas en Meta y Google. La pauta se paga directo a la plataforma.</span></button></li>
+   <li><button type="button" aria-pressed="false" data-i="3"><b>Branding</b><span>Una identidad que se reconozca dentro y fuera de redes.</span></button></li>
+  </ul>
+ </div>
+ <div class="view" aria-hidden="true"><img class="on" src="../media/case-1.jpeg" alt="" loading="lazy"><img src="../nueva/m/mdm-pasteles-final.jpg" alt="" loading="lazy"><img src="../nueva/m/pf-1.jpg" alt="" loading="lazy"><img src="../media/pf-8.jpeg" alt="" loading="lazy"></div>
+</section>
+
+<section class="clients" id="clientes">
+ <h2 data-r>Lo que dicen nuestros clientes</h2>
+ <blockquote data-r><footer><img src="../media/testi-1.jpeg" alt="" loading="lazy"><div><cite>Pablo Sotomayor</cite><small>CEO, Trax Tires</small></div></footer><div class="q"><p>"Desde que comencé a trabajar con Carlos y su equipo mis ventas mejoraron considerablemente a lo largo de los últimos 2 años.</p><p>No solo entrega buenos resultados, sino que también explica con claridad cada cambio u oportunidad de mejora en cada campaña.</p><p>Estoy tremendamente satisfecho con su calidad como profesional."</p></div></blockquote>
+<blockquote data-r><footer><img class="dark" src="../media/testi-2.jpeg" alt="" loading="lazy"><div><cite>Diego De La Puente</cite><small>CEO, MDM</small></div></footer><div class="q"><p>"He trabajado con mucha gente alrededor del mundo y si puedo destacar dos cosas de Carlos y su equipo, son la profesionalidad y la honestidad.</p><p>Lo que más valoro es que realmente entienden el negocio y saben cómo guiarte. Me ayudaron a enfocar mejor mis servicios de importación desde China, lo que se tradujo en mejores clientes y menos tiempo perdido en consultas que no llegaban a nada.</p><p>Los recomiendo totalmente."</p></div></blockquote>
+<blockquote data-r><footer><img src="../media/testi-3.jpeg" alt="" loading="lazy"><div><cite>Roberto Brusonni</cite><small>Propietario, Pistachos RBS</small></div></footer><div class="q"><p>"Con más de 50 años, pensé que las redes sociales no eran para mí.</p><p>Orizon me acompañó desde cero y el resultado fue increíble: vendí toda mi cosecha en pocas semanas.</p><p>Un equipo que realmente transforma negocios."</p></div></blockquote>
+
+</section>
+
+<section class="certs">
+ <h3>Más de 5 años en marketing digital</h3>
+ <ul><li><b>Facebook Ads 2026 | Marketing Using Facebook AI</b><span>Center of Education and Leadership US, abril 2026</span></li><li><b>Google Ads Search Certification</b><span>Google, diciembre 2026</span></li></ul>
+</section>
+
+<section class="end">
+ <h2 data-r>Conversemos sobre tu marca.</h2>
+ <div data-r><p>Cuéntanos qué hace tu empresa y qué quieres que la gente recuerde de ella.</p><a class="btn wa" data-msg="Hola Orizon, quiero contarles de mi empresa." href="#">Hablemos por WhatsApp</a></div>
+</section>
+</main>
+<footer class="foot"><span>© 2026 Orizon Media. Todos los derechos reservados.</span><a href="#inicio">Volver arriba</a></footer>
+<script>
+(function(){
+ var d=document,still=matchMedia('(prefers-reduced-motion: reduce)');
+ d.documentElement.classList.add('js');
+ var WA='56900000000'; // número de ejemplo: reemplazar por el real
+ d.querySelectorAll('a.wa').forEach(function(a){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+
+ function watch(sel,fn,opt){var o=new IntersectionObserver(function(es){es.forEach(function(e){fn(e,o)})},opt);d.querySelectorAll(sel).forEach(function(el){o.observe(el)})}
+ watch('[data-r]',function(e,o){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}},{threshold:.12});
+
+ function play(v){v.muted=true;if(!v.src)v.src=v.dataset.src;if(!still.matches){var p=v.play();if(p)p.catch(function(){})}}
+ watch('video:not(.screen)',function(e){e.isIntersecting?play(e.target):e.target.pause()},{rootMargin:'80px',threshold:.2});
+
+ var screens=d.querySelectorAll('.screen'),steps=d.querySelectorAll('.step'),now=0,inside=false;
+ function show(){screens.forEach(function(v,n){v.classList.toggle('on',n===now);(n===now&&inside&&v.offsetParent)?play(v):v.pause()});steps.forEach(function(s,n){s.classList.toggle('on',n===now)})}
+ watch('.step',function(e){if(e.isIntersecting){now=+e.target.dataset.i;show()}},{rootMargin:'-48% 0px -48% 0px'});
+ watch('.process',function(e){inside=e.isIntersecting;show()});
+
+ var shots=d.querySelectorAll('.svc .view img'),btns=d.querySelectorAll('.svc button');
+ function pick(b){btns.forEach(function(o){o.setAttribute('aria-pressed',o===b)});shots.forEach(function(s,n){s.classList.toggle('on',n===+b.dataset.i)})}
+ btns.forEach(function(b){b.addEventListener('click',function(){pick(b)});b.addEventListener('pointerenter',function(){pick(b)});b.addEventListener('focus',function(){pick(b)})});
+})();
+</script>
+<script>
+(function(){
+ var sec=document.getElementById('historia'),scene=sec.querySelector('.scene'),cv=scene.querySelector('canvas'),g=cv.getContext('2d'),bg=scene.querySelector('img'),caps=sec.querySelectorAll('.cap');
+ var still=matchMedia('(prefers-reduced-motion: reduce)').matches,W=0,H=0,t=0,goal=0,seen=false,raf=0,playing=false;
+ var names=['mdm-pasteles-final','pf-1','asfalmix-donde-se-trabaja','mdm-ropa-lisa','pf-5','asfalmix-test-residuos','lma-chicureo-ambulancia'];
+ var vids=names.map(function(n){var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';var p=new Image();p.src='../nueva/m/'+n+'.jpg';p.onload=paint;return{v:v,p:p,src:'../nueva/m/'+n+'.mp4'}});
+ var logo=new Image();logo.src='../media/logo.png';logo.onload=paint;
+ function cl(x){return x<0?0:x>1?1:x}
+ function s(a,b){var x=cl((t-a)/(b-a));return x*x*(3-2*x)}
+ function mix(a,b,k){return a+(b-a)*k}
+ function size(){var d=Math.min(devicePixelRatio||1,1.6);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);read();paint()}
+ function read(){var r=sec.getBoundingClientRect(),len=r.height-innerHeight;goal=still?0:Math.min(7,cl(-r.top/len)*7.5)}
+ function glow(x,y,r,a){var q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba(255,255,255,'+a+')');q.addColorStop(.18,'rgba(47,214,245,'+a*.75+')');q.addColorStop(1,'rgba(47,214,245,0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}
+ function line(a,b,al,w){g.strokeStyle='rgba(150,235,255,'+al+')';g.lineWidth=w||1;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+ function gem(x,y,r,a,al){var P=[[0,-1.35,0],[0,1.35,0]],i,k;for(i=0;i<4;i++){k=a+i*Math.PI/2;P.push([Math.cos(k),0,Math.sin(k)])}
+  var Q=P.map(function(p){var f=1+p[2]*.16;return[x+p[0]*r*f,y+p[1]*r*f+p[2]*r*.18]});
+  for(i=2;i<6;i++){var j=i===5?2:i+1;g.fillStyle='rgba(47,214,245,'+al*(.05+.09*((i+1)%2))+')';[0,1].forEach(function(c){g.beginPath();g.moveTo(Q[c][0],Q[c][1]);g.lineTo(Q[i][0],Q[i][1]);g.lineTo(Q[j][0],Q[j][1]);g.fill()});line(Q[0],Q[i],al*.9,1.4);line(Q[1],Q[i],al*.9,1.4);line(Q[i],Q[j],al*.6,1.2)}}
+ function screen(o,cx,base,h,al,refl){if(al<=.01||h<4)return;var w=h*9/16,x=cx-w/2,y=base-h,src=o.v.readyState>1?o.v:(o.p.complete&&o.p.naturalWidth?o.p:null);
+  function body(){g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,Math.max(4,w*.07));else g.rect(x,y,w,h)}
+  g.save();g.globalAlpha=al;g.shadowColor='rgba(47,214,245,.75)';g.shadowBlur=h*.09;body();g.fillStyle='#0a1a3d';g.fill();g.shadowBlur=0;body();g.clip();if(src)g.drawImage(src,x,y,w,h);g.restore();
+  g.save();g.globalAlpha=al*.55;body();g.strokeStyle='#dff8ff';g.lineWidth=1.2;g.stroke();g.restore();
+  if(refl>.01&&src){g.save();g.translate(0,base*2+3);g.scale(1,-1);g.globalAlpha=al*.24*refl;body();g.clip();g.drawImage(src,x,y,w,h);g.restore()}}
+ function paint(){
+  if(!W)return;g.clearRect(0,0,W,H);
+  var Y=H*.498,cx=W/2,m=Math.min(W,H),narrow=W<700,now=still?0:performance.now()/1000,brand=s(6.15,6.95);
+  bg.style.transform='scale('+(1+t*.012)+')';
+  g.fillStyle='rgba(3,10,30,'+(.1*s(.3,1)+.34*brand)+')';g.fillRect(0,0,W,H);
+  /* idea y concepto */
+  var rise=s(.25,1),top=s(3.3,4),gx=cx,gy=mix(mix(Y,H*.34,rise),H*.155,top),gr=mix(mix(2,m*.085,rise),m*.04,top);
+  gy=mix(gy,H*.37,brand);gr=mix(gr,m*.075,brand);
+  glow(gx,gy,mix(m*.16,m*.24,rise)*(1-.45*top+.3*brand),.95-.5*s(.5,1.2));
+  g.save();g.globalAlpha=.35*(1-top);glow(gx,Y*2-gy+2,m*.1,.8);g.restore();
+  if(rise>.02)gem(gx,gy+Math.sin(now*1.2)*4*rise,gr,now*.5+t*1.3,rise*(1-.75*brand));
+  /* rumbo y plan */
+  var road=s(1.35,2),gone=1-s(3.25,3.8),foot=H*.74,i;
+  if(road>0&&gone>0){
+   for(i=-3;i<=3;i++){line([cx+i*2,Y+2],[cx+i*W*.09*road,mix(Y,foot,road)],(i===0?.95:.22)*road*gone,i===0?2.5:1)}
+   for(i=1;i<6;i++){var yy=Y+(foot-Y)*Math.pow(i/6,1.7),hw=(yy-Y)/(foot-Y)*W*.27;line([cx-hw,yy],[cx+hw,yy],.16*road*gone)}
+   line([gx,gy+gr*1.4],[cx,Y],.5*road*gone,1.2);
+   var words=['Qué decir','A quién','Dónde','Cuándo'];
+   for(i=0;i<4;i++){var k=s(2.3+i*.14,2.75+i*.14)*gone;if(k<=0)continue;var f=(i+1)/4.3,py=Y+(foot-Y)*f,side=i%2?1:-1,px=cx,lx=cx+side*Math.min(W*.24,60+f*W*.2);
+    glow(px,py,10+22*f,k);line([px,py],[lx,py-18],.6*k);g.globalAlpha=k;g.fillStyle='#fff';g.font='600 '+Math.round(mix(14,narrow?18:24,f))+'px "Familjen Grotesk",sans-serif';g.textAlign=side>0?'left':'right';g.fillText(words[i],lx+side*8,py-13);g.globalAlpha=1}
+  }
+  /* videos */
+  var one=s(3.4,4.05),many=s(4.35,5.05),ads=s(5.35,5.95),base=H*.69,hh=H*(narrow?.37:.42),gap=narrow?W*.245:Math.min(W*.125,hh*.66);
+  var order=[0,-1,1,-2,2,-3,3],pos=[];
+  for(i=6;i>=0;i--){
+   var o=order[i],d=Math.abs(o),sc=[1,.8,.63,.5][d],al=d?s(4.35+d*.14,4.75+d*.14):one,h=hh*sc*(d?mix(.6,1,al):one),
+       x=cx+(o?o/d*(gap*(d===1?1.08:d===2?1.96:2.68)):0)*(d?mix(.4,1,al):1),b=base-d*H*.022;
+   var ang=-Math.PI/2+i*Math.PI*2/7+Math.PI/7*0,Rx=narrow?W*.36:m*.42,Ry=H*.235,rh=H*(narrow?.115:.15);
+   x=mix(x,cx+Math.cos(ang)*Rx,brand);b=mix(b,H*.37+Math.sin(ang)*Ry+rh/2,brand);h=mix(h,rh,brand);
+   pos.push([x,b-h/2,i]);
+   if(brand>0&&al>0){line([cx,H*.37],[x,b-h/2],.5*brand)}
+   screen(vids[i],x,b,h,al,1-brand);
+  }
+  /* anuncios */
+  var reach=ads*(1-brand);
+  if(reach>0){for(i=0;i<22;i++){var tx=W*(.03+.94*((i*0.618)%1)),ty=Y-2-((i*7)%5)*2,from=pos[i%pos.length],ph=(now*.28+i*.137)%1;
+    var a0=[from[0],from[1]-hh*.2],c=[(a0[0]+tx)/2,Math.min(a0[1],ty)-H*.12];
+    g.strokeStyle='rgba(150,235,255,'+.2*reach+')';g.lineWidth=1;g.beginPath();g.moveTo(a0[0],a0[1]);g.quadraticCurveTo(c[0],c[1],tx,ty);g.stroke();
+    var u=1-ph;glow(u*u*a0[0]+2*u*ph*c[0]+ph*ph*tx,u*u*a0[1]+2*u*ph*c[1]+ph*ph*ty,9,reach);glow(tx,ty,8+8*ph,reach*(.5+.5*ph))}}
+  /* marca */
+  if(brand>0){if(logo.complete&&logo.naturalWidth){var lh=m*.13,lw=lh*logo.naturalWidth/logo.naturalHeight;g.globalAlpha=brand;g.drawImage(logo,cx-lw/2,H*.37-lh/2,lw,lh);g.globalAlpha=1}}
+ }
+ function captions(){caps.forEach(function(c,n){var a=still?1:1-cl((Math.abs(t-n)-.3)/.2);c.style.opacity=a;c.classList.toggle('on',a>.5);c.style.transform='translateY('+(1-a)*18+'px)'});sec.querySelector('.hint').style.opacity=1-cl(t/.3)}
+ function videos(){var want=seen&&!still&&t>3.1;if(want===playing)return;playing=want;vids.forEach(function(o){if(want){if(!o.v.src)o.v.src=o.src;var p=o.v.play();if(p)p.catch(function(){})}else o.v.pause()})}
+ function loop(){raf=0;read();t+=(goal-t)*.12;if(Math.abs(goal-t)<.002)t=goal;captions();videos();paint();if(seen&&!document.hidden)raf=requestAnimationFrame(loop)}
+ function wake(){if(!raf&&seen&&!still)raf=requestAnimationFrame(loop)}
+ if(still){sec.classList.add('still')}
+ new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)wake();else videos()}).observe(sec);
+ addEventListener('scroll',wake,{passive:true});addEventListener('resize',size);document.addEventListener('visibilitychange',wake);
+ size();t=goal;captions();paint();
+ if(document.fonts)document.fonts.ready.then(paint);
+})();
+</script>
+</body>
+</html>
