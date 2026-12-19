@@ -35,7 +35,9 @@ header nav a:not(.btn){color:var(--mist)}header nav a:not(.btn):hover{color:var(
 header .btn{padding:9px 18px;font-size:14px}
 
 .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;padding:72px 0 0 var(--pad);overflow:hidden}
-.portrait{align-self:end;justify-self:end;width:100%;max-width:calc((100svh - 80px)*1.083);aspect-ratio:1638/1512;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 90%,transparent),linear-gradient(transparent,#000 14%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 16%,#000 90%,transparent),linear-gradient(transparent,#000 14%,#000 88%,transparent);mask-composite:intersect}
+.portrait{position:relative;align-self:end;justify-self:end;width:100%;max-width:calc((100svh - 96px)*1.097);aspect-ratio:1489/1357;margin-right:2vw}
+.portrait::before{content:"";position:absolute;right:-6%;top:-2%;width:62%;height:74%;background:radial-gradient(closest-side,rgba(6,227,196,.36),rgba(6,227,196,.08) 60%,transparent)}
+.portrait img{position:relative;object-fit:contain;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .hero .txt{position:relative;z-index:1;padding-bottom:40px}
 .hero h1{font-size:clamp(40px,5vw,84px)}
 .hero h1 em{font-style:normal;color:var(--teal);display:block}
@@ -124,9 +126,6 @@ header .btn{padding:9px 18px;font-size:14px}
  .cap{left:22px;right:22px;width:auto;top:auto;bottom:62px;translate:none}
  .cap h2{font-size:31px}.cap p{font-size:16px;margin-top:10px}.tag{margin-bottom:12px}
  .line{left:22px;right:22px;bottom:26px}
- .pin{position:static;height:auto;overflow:visible}
- .cases{height:auto!important}
- .track{display:block;width:auto;transform:none!important}
  .case{width:auto;height:auto;grid-template-columns:minmax(0,1fr);padding:64px 22px}
  .ghostname{display:none}
  .bento{grid-template-columns:repeat(3,1fr);gap:8px;justify-self:stretch}.bento>div,.bento>div:first-child{aspect-ratio:9/16;border-radius:10px}
@@ -138,6 +137,20 @@ header .btn{padding:9px 18px;font-size:14px}
  html{scroll-behavior:auto}*{animation:none!important}
  .rv{opacity:1;transform:none;filter:none;transition:none}
  .pin{position:static;height:auto}.cases{height:auto!important}.track{display:block;width:auto;transform:none!important}.case{width:auto;height:auto;min-height:100vh}.pips{display:none}
+}
+.flow{height:480vh}
+.flow .track{position:relative;display:block;width:100%;transform:none}
+.flow .case{position:absolute;inset:0;width:100%;overflow:visible;will-change:opacity;transform-style:preserve-3d}
+.flow .case h2{font-size:clamp(40px,5.6vw,88px)}
+.flow .bento>div{will-change:transform,opacity;transform:none}
+.flow .ghostname{bottom:2%;will-change:transform;-webkit-text-stroke-color:rgba(6,227,196,.24)}
+.sweep{position:absolute;top:-20%;bottom:-20%;left:0;width:34vw;background:linear-gradient(90deg,transparent,rgba(6,227,196,.22),rgba(255,255,255,.16),transparent);filter:blur(30px);mix-blend-mode:screen;opacity:0;pointer-events:none}
+@media(max-width:900px){
+ .flow .case{display:flex;flex-direction:column;justify-content:center;gap:24px;height:100%;padding:76px 22px 44px}
+ .flow .case h2{font-size:36px}.flow .case p{margin-top:10px;font-size:15px}
+ .flow .results{margin-top:16px;gap:12px 28px}.flow .results b{font-size:30px}
+ .flow .bento{width:100%;max-width:calc(36svh*1.75);margin:0 auto}
+ .flow .pips{display:flex;left:22px;bottom:18px}
 }
 </style>
 </head>
@@ -154,32 +167,33 @@ header .btn{padding:9px 18px;font-size:14px}
   <p>Creamos marcas y las hacemos crecer en redes: dirección creativa, branding, contenido y publicidad digital.</p>
   <div class="acts"><a class="btn" href="#historia">Ver cómo lo hacemos</a><a class="btn ghost wa" data-msg="Hola Orizon, quiero conversar sobre mi marca." href="#">Hablemos</a></div>
  </div>
- <div class="portrait"><img src="hero.webp" width="1638" height="1512" alt="El director creativo de Orizon sonriendo junto a Nero, el cuervo de la marca" fetchpriority="high"></div>
+ <div class="portrait"><img src="equipo.webp" width="1489" height="1357" alt="El director creativo de Orizon sonriendo junto a Nero, el cuervo de la marca" fetchpriority="high"></div>
  <a class="down" href="#historia"><i></i>Desliza</a>
 </section>
 
 <section class="story" id="historia">
  <div class="scene">
   <div class="board" role="img" aria-label="Una idea toma forma, se vuelve contenido y llega a la gente"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
-  <div class="cap"><span class="tag">Dirección creativa</span><h2>Todo parte con una idea.</h2><p>La tuya. Nos sentamos contigo a entender tu negocio y lo que lo hace distinto.</p></div>
-  <div class="cap"><span class="tag">Branding</span><h2>Le damos una cara.</h2><p>Para que se vea como tú y la reconozcan apenas la ven.</p></div>
-  <div class="cap"><span class="tag">Estrategia</span><h2>Trazamos el camino.</h2><p>Qué vamos a contar, a quién y en qué momento. Tú sabes siempre en qué vamos.</p></div>
-  <div class="cap"><span class="tag">Contenido</span><h2>La hacemos realidad.</h2><p>Grabamos, diseñamos y publicamos. Tú sigues con tu empresa.</p></div>
-  <div class="cap"><span class="tag">Publicidad digital</span><h2>Salimos a buscar a tu gente.</h2><p>Ponemos tu marca frente a quienes la pueden querer, y ajustamos según cómo responden.</p></div>
+  <div class="cap"><span class="tag">Dirección creativa</span><h2>Todo parte con una idea.</h2><p>Partimos por entender tu negocio y qué lo hace distinto.</p></div>
+  <div class="cap"><span class="tag">Branding</span><h2>Le damos una cara.</h2><p>Diseñamos la identidad con la que te van a reconocer.</p></div>
+  <div class="cap"><span class="tag">Estrategia</span><h2>Trazamos el camino.</h2><p>Definimos qué publicar, para quién y cuándo.</p></div>
+  <div class="cap"><span class="tag">Contenido</span><h2>La hacemos realidad.</h2><p>Grabamos, editamos y publicamos tu contenido.</p></div>
+  <div class="cap"><span class="tag">Publicidad digital</span><h2>Salimos a buscar a tu gente.</h2><p>Hacemos tu publicidad en redes y la ajustamos según los resultados.</p></div>
   <div class="line" aria-hidden="true"><i></i></div>
-  <div class="finale" id="nace"><h2>Y así nace una marca.</h2><p>Con nombre propio, una voz que se reconoce y gente que la elige.</p><a class="btn wa" data-msg="Hola Orizon, tengo una idea y quiero conversarla." href="#">Cuéntanos tu idea</a></div>
+  <div class="finale" id="nace"><h2>Y así nace una marca.</h2><p>Con identidad propia, para que la gente la reconozca y la elija.</p><a class="btn wa" data-msg="Hola Orizon, tengo una idea y quiero conversarla." href="#">Cuéntanos tu idea</a></div>
  </div>
 </section>
 
-<section class="bridge"><h2 class="rv">Así se ven las que ya nacieron.</h2><p class="rv">Tres marcas, tres caminos distintos.</p></section>
+<section class="bridge"><h2 class="rv">Así se ven las que ya nacieron.</h2><p class="rv">Tres trabajos y lo que lograron.</p></section>
 
 <section class="cases" id="trabajo">
  <div class="pin">
   <div class="track">
-   <article class="case"><div class="ghostname" aria-hidden="true">TRAX TIRES</div><div><div class="count">Trabajo destacado 1 de 3</div><h2>Trax Tires</h2><p>Una tienda 4x4 con ventas estancadas. Le dimos una línea propia, con creatividades a medida y campañas en Meta Ads, para que se viera como referente.</p><ul class="results"><li><b>+380%</b><span>de incremento de ventas en 2025</span></li><li><b>+4.000</b><span>contactos generados desde 2023</span></li></ul></div><div class="bento"><div><img src="../media/case-1.jpeg" alt="El equipo de Trax Tires" loading="lazy"></div><div><video muted loop playsinline preload="none" poster="../nueva/m/pf-1.jpg" data-src="../nueva/m/pf-1.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/pf-5.jpg" data-src="../nueva/m/pf-5.mp4"></video></div></div></article>
-   <article class="case"><div class="ghostname" aria-hidden="true">MDM</div><div><div class="count">Trabajo destacado 2 de 3</div><h2>MDM Global Trade</h2><p>Importar desde China genera muchas dudas. Ordenamos el mensaje y le dimos a la marca una voz clara y cercana.</p><ul class="results"><li><b>+290.000</b><span>personas alcanzadas</span></li><li><b>+480</b><span>contactos generados</span></li></ul></div><div class="bento"><div><video muted loop playsinline preload="none" poster="../nueva/m/mdm-pasteles-final.jpg" data-src="../nueva/m/mdm-pasteles-final.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/mdm-respuesta-1.jpg" data-src="../nueva/m/mdm-respuesta-1.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/mdm-ropa-lisa.jpg" data-src="../nueva/m/mdm-ropa-lisa.mp4"></video></div></div></article>
-   <article class="case"><div class="ghostname" aria-hidden="true">ASFALMIX</div><div><div class="count">Trabajo destacado 3 de 3</div><h2>Asfalmix</h2><p>Un producto técnico, asfalto en frío para baches. Lo explicamos simple, en terreno y respondiendo preguntas reales.</p><ul class="results"><li><b>8.847</b><span>seguidores en Instagram, partiendo de 77</span></li><li><b>587 mil</b><span>reproducciones en un solo reel</span></li></ul></div><div class="bento"><div><video muted loop playsinline preload="none" poster="../nueva/m/asfalmix-donde-se-trabaja.jpg" data-src="../nueva/m/asfalmix-donde-se-trabaja.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/asfalmix-test-residuos.jpg" data-src="../nueva/m/asfalmix-test-residuos.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/asfalmix-pregunta-6.jpg" data-src="../nueva/m/asfalmix-pregunta-6.mp4"></video></div></div></article>
+   <article class="case"><div class="ghostname" aria-hidden="true">TRAX TIRES</div><div><h2>Trax Tires</h2><p>Ventas estancadas en una tienda 4x4. Creamos sus piezas y campañas en Meta Ads.</p><ul class="results"><li><b>+380%</b><span>de incremento de ventas en 2025</span></li><li><b>+4.000</b><span>contactos generados desde 2023</span></li></ul></div><div class="bento"><div><img src="../media/case-1.jpeg" alt="El equipo de Trax Tires" loading="lazy"></div><div><video muted loop playsinline preload="none" poster="../nueva/m/pf-1.jpg" data-src="../nueva/m/pf-1.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/pf-5.jpg" data-src="../nueva/m/pf-5.mp4"></video></div></div></article>
+   <article class="case"><div class="ghostname" aria-hidden="true">MDM</div><div><h2>MDM Global Trade</h2><p>Contenido y campañas para su negocio de importaciones desde China.</p><ul class="results"><li><b>+290.000</b><span>personas alcanzadas</span></li><li><b>+480</b><span>contactos generados</span></li></ul></div><div class="bento"><div><video muted loop playsinline preload="none" poster="../nueva/m/mdm-pasteles-final.jpg" data-src="../nueva/m/mdm-pasteles-final.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/mdm-respuesta-1.jpg" data-src="../nueva/m/mdm-respuesta-1.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/mdm-ropa-lisa.jpg" data-src="../nueva/m/mdm-ropa-lisa.mp4"></video></div></div></article>
+   <article class="case"><div class="ghostname" aria-hidden="true">ASFALMIX</div><div><h2>Asfalmix</h2><p>Asfalto en frío para baches, explicado en terreno y con preguntas reales.</p><ul class="results"><li><b>8.847</b><span>seguidores en Instagram, partiendo de 77</span></li><li><b>587 mil</b><span>reproducciones en un solo reel</span></li></ul></div><div class="bento"><div><video muted loop playsinline preload="none" poster="../nueva/m/asfalmix-donde-se-trabaja.jpg" data-src="../nueva/m/asfalmix-donde-se-trabaja.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/asfalmix-test-residuos.jpg" data-src="../nueva/m/asfalmix-test-residuos.mp4"></video></div><div><video muted loop playsinline preload="none" poster="../nueva/m/asfalmix-pregunta-6.jpg" data-src="../nueva/m/asfalmix-pregunta-6.mp4"></video></div></div></article>
   </div>
+  <div class="sweep" aria-hidden="true"></div>
   <div class="pips" aria-hidden="true"><i></i><i></i><i></i></div>
  </div>
 </section>
@@ -204,7 +218,7 @@ header .btn{padding:9px 18px;font-size:14px}
 
 <section class="end">
  <h2 class="big rv">La próxima puede ser la tuya.</h2>
- <p>Cuéntanos qué hace tu empresa y qué quieres que la gente recuerde de ella.</p>
+ <p>Cuéntanos de tu empresa y conversemos cómo hacerla destacar.</p>
  <a class="btn wa" data-msg="Hola Orizon, quiero contarles de mi empresa." href="#">Hablemos por WhatsApp</a>
 </section>
 </main>
@@ -249,23 +263,52 @@ header .btn{padding:9px 18px;font-size:14px}
   var time=performance.now()/1000,ro=w(4,x)*(1-fin);
   rings.forEach(function(r,j){var ph=(time*.35+j/3)%1;r.style.opacity=still?0:ro*(1-ph)*.7;r.style.transform='scale('+(1.1+ph*2.6)+')'});
  }
- var cases=d.getElementById('trabajo'),track=cases.querySelector('.track'),pips=cases.querySelectorAll('.pips i'),head=d.querySelector('header');
- var cards=cases.querySelectorAll('.bento>div'),ghosts=cases.querySelectorAll('.ghostname');
- function wide(){return innerWidth>900&&!still}
- function slide(){
-  head.classList.toggle('solid',scrollY>20);
-  if(!wide()){track.style.transform='';return}
-  var p=cl(-cases.getBoundingClientRect().top/(cases.offsetHeight-innerHeight)),x=p*2.4-.2,n=cl(x/2)*2,i=Math.floor(n),f=sm(cl((n-i-.2)/.6)),pos=Math.min(2,i+f);
-  track.style.transform='translateX('+(-pos*100/3)+'%)';
-  pips.forEach(function(e,j){e.classList.toggle('on',j===Math.round(pos))});
-  cards.forEach(function(e,j){var k=Math.floor(j/3),o=pos-k,m=j%3;e.style.setProperty('--y',(o*(m===1?-150:-60)+(m===1?-18:14))+'px')});
-  ghosts.forEach(function(e,k){e.style.transform='translateX('+((pos-k)*24)+'vw)'});
+ var cases=d.getElementById('trabajo'),head=d.querySelector('header'),arts=cases.querySelectorAll('.case'),pips=cases.querySelectorAll('.pips i'),sweep=cases.querySelector('.sweep'),caseB=0,cpos=-1,craf=0;
+ if(!still)cases.classList.add('flow');
+ var list3=[].map.call(arts,function(a){return{a:a,txt:a.querySelector('div:not(.ghostname):not(.bento)'),ph:a.querySelectorAll('.bento>div'),g:a.querySelector('.ghostname'),
+  nums:[].map.call(a.querySelectorAll('.results b'),function(b){var m=b.textContent.match(/^(\D*)([\d.]+)(.*)$/);return{b:b,a:m[1],n:+m[2].replace(/\./g,''),z:m[3]}})}});
+ function target(){
+  var r=cases.getBoundingClientRect(),H=innerHeight;
+  if(r.top>0)return -cl(r.top/(H*.85));
+  if(r.bottom<H)return 2+cl((H-r.bottom)/H)*.7;
+  var n=cl((-r.top/(r.height-H)-.03)/.94)*2,i=Math.min(1,Math.floor(n));
+  return i+sm(cl((n-i-.18)/.64));
  }
+ function stage(pos){
+  var W=innerWidth,H=innerHeight;
+  list3.forEach(function(o,k){
+   var e=pos-k,m=Math.abs(e),show=m<.98;
+   o.a.style.visibility=show?'visible':'hidden';
+   if(!show)return;
+   o.a.style.zIndex=Math.round(10-m*9);
+   o.txt.style.opacity=1-cl((m-.08)/.42);
+   o.txt.style.transform='translate3d(0,'+(-e*H*.34)+'px,0)';
+   o.txt.style.filter=m>.09?'blur('+((m-.09)*18)+'px)':'none';
+   o.ph.forEach(function(c,j){
+    var x=e+(j-1)*.07*(e<0?1:-1),a=Math.min(1,Math.abs(x)),s=a*a*(3-2*a),tr;
+    if(x<0)tr='translate3d('+(s*(j-1)*W*.1)+'px,'+(s*H*.85)+'px,'+(-s*900)+'px) rotateY('+(s*-70)+'deg) rotateZ('+(s*(j-1)*14)+'deg)';
+    else tr='translate3d('+(-s*W*(.42+j*.08))+'px,'+(s*(j-1)*H*.3)+'px,'+(s*620)+'px) rotateY('+(s*55)+'deg) rotateZ('+(s*(j-1)*-18)+'deg)';
+    var rest=(1-s)*(j===0?9:j===2?-9:0),dy=(1-s)*(j===1?-22:16);
+    c.style.transform=tr+' translateY('+dy+'px) rotateY('+rest+'deg)';
+    c.style.opacity=1-cl((a-.4)/.45);
+   });
+   o.g.style.transform='translateX('+(-e*W*.95)+'px)';
+   o.g.style.opacity=1-cl((m-.6)/.4);
+   var f=m<.12?1:sm(cl((.62-m)*2));
+   o.nums.forEach(function(u){u.b.textContent=u.a+Math.round(u.n*f).toLocaleString('es-CL',{useGrouping:'always'})+u.z});
+  });
+  var fr=pos-Math.floor(pos),mid=(pos>0&&pos<2)?Math.sin(Math.PI*fr):0;
+  sweep.style.opacity=mid;sweep.style.transform='translateX('+((1.15-fr*1.5)*W)+'px) skewX(-14deg)';
+  caseB=mid*.75;
+  pips.forEach(function(e,j){e.classList.toggle('on',j===Math.max(0,Math.min(2,Math.round(pos))))});
+ }
+ function cloop(){craf=0;var g=target();cpos+=(g-cpos)*.15;if(Math.abs(g-cpos)<.006)cpos=g;stage(cpos);if(cpos!==g&&!d.hidden)craf=requestAnimationFrame(cloop)}
+ function slide(){head.classList.toggle('solid',scrollY>20);if(!still&&!craf)craf=requestAnimationFrame(cloop)}
  function fit(){
   var W=innerWidth,H=scene.clientHeight;
   if(W>900){var s=Math.min(1.1,(H-190)/600,(W*.48)/560);board.style.transform='translateY(-50%) scale('+s+')'}
   else{var s2=Math.min((W-30)/540,(H*.6-90)/600);board.style.transform='scale('+s2+') translateX(-250px)'}
-  cases.style.height=wide()?'360vh':'auto';read();draw();slide()
+  read();draw();slide()
  }
  function loop(){raf=0;read();t=still?goal:t+(goal-t)*.14;if(Math.abs(goal-t)<.002)t=goal;draw();if(seen&&!d.hidden&&(t!==goal||(!still&&w(4,t)>0&&t<4.9)))raf=requestAnimationFrame(loop)}
  function wake(){if(!raf)raf=requestAnimationFrame(loop)}
@@ -312,7 +355,7 @@ header .btn{padding:9px 18px;font-size:14px}
  function paint(ms){
   if(!still)requestAnimationFrame(paint);
   if(ms-last<30&&!still)return;last=ms;
-  var inStory=sec.getBoundingClientRect().bottom>0;sb+=((inStory?burst:0)-sb)*.12;
+  var inStory=sec.getBoundingClientRect().bottom>0;sb+=((inStory?burst:caseB)-sb)*.12;
   gl.uniform2f(U.R,c.width,c.height);gl.uniform1f(U.T,still?0:ms/1000);gl.uniform1f(U.S,scrollY/innerHeight);
   gl.uniform1f(U.P,scrollY/Math.max(1,d.body.scrollHeight-innerHeight));gl.uniform1f(U.B,sb);gl.drawArrays(gl.TRIANGLES,0,3);
  }
