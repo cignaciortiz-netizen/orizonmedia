@@ -7,6 +7,14 @@
 <meta name="description" content="Dirección creativa, branding y marketing digital para que tu marca se reconozca.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../media/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Orizon Media">
+<meta property="og:title" content="Orizon Media · Marca tu diferencia en digital">
+<meta property="og:description" content="Dirección creativa, branding y marketing digital para que tu marca se reconozca.">
+<meta property="og:url" content="https://cignaciortiz-netizen.github.io/orizonmedia/horizonte/">
+<meta property="og:image" content="https://cignaciortiz-netizen.github.io/orizonmedia/media/og-orizon.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,6 +41,13 @@ header .logo{width:auto;height:40px}
 header nav{display:flex;align-items:center;gap:32px;font-size:14px}
 header nav a:not(.btn){color:var(--mist)}header nav a:not(.btn):hover{color:var(--white)}
 header .btn{padding:9px 18px;font-size:14px}
+.btn{transition:translate .25s,scale .15s,box-shadow .25s,background-color .25s,border-color .25s,color .25s}
+.btn:active{scale:.96}
+header nav a:not(.btn){position:relative;transition:color .25s}
+header nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--teal);scale:0 1;transition:scale .3s}
+header nav a:not(.btn):hover::after,header nav a.on::after{scale:1}
+header nav a.on:not(.btn){color:var(--white)}
+@media(hover:hover){.btn:hover{translate:0 -3px;box-shadow:0 12px 30px rgba(6,227,196,.3)}}
 
 .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);align-items:center;padding:72px 0 0 var(--pad);overflow:hidden}
 .portrait{position:relative;align-self:end;justify-self:end;width:100%;max-width:calc((100svh - 96px)*1.097);aspect-ratio:1489/1357;margin-right:2vw}
@@ -135,6 +150,7 @@ header .btn{padding:9px 18px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}*{animation:none!important}
+ .btn,header nav a,header nav a::after{transition:none!important}.btn:hover,.btn:active{translate:none;scale:1}
  .rv{opacity:1;transform:none;filter:none;transition:none}
  .pin{position:static;height:auto}.cases{height:auto!important}.track{display:block;width:auto;transform:none!important}.case{width:auto;height:auto;min-height:100vh}.pips{display:none}
 }
@@ -230,7 +246,8 @@ header .btn{padding:9px 18px;font-size:14px}
  d.querySelectorAll('a.wa').forEach(function(a){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'});
  function play(v){v.muted=true;if(!v.src)v.src=v.dataset.src;if(!still&&v.paused){var p=v.play();if(p)p.catch(function(){})}}
  var vo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play(e.target):e.target.pause()})},{threshold:.2});
- d.querySelectorAll('.case video').forEach(function(v){vo.observe(v)});
+ /* sin animación las marcas van una bajo otra: basta con mirar qué video está en pantalla */
+ if(still)d.querySelectorAll('.case video').forEach(function(v){vo.observe(v)});
 
  var sec=d.getElementById('historia'),scene=sec.firstElementChild,board=scene.querySelector('.board'),caps=scene.querySelectorAll('.cap'),line=scene.querySelector('.line i'),finale=scene.querySelector('.finale'),rings=board.querySelectorAll('.ring');
  function el(c,h){var e=d.createElement('div');e.className=c;if(h)e.innerHTML=h;return e}
@@ -265,7 +282,8 @@ header .btn{padding:9px 18px;font-size:14px}
  }
  var cases=d.getElementById('trabajo'),head=d.querySelector('header'),arts=cases.querySelectorAll('.case'),pips=cases.querySelectorAll('.pips i'),sweep=cases.querySelector('.sweep'),caseB=0,cpos=-1,craf=0;
  if(!still)cases.classList.add('flow');
- var list3=[].map.call(arts,function(a){return{a:a,txt:a.querySelector('div:not(.ghostname):not(.bento)'),ph:a.querySelectorAll('.bento>div'),g:a.querySelector('.ghostname'),
+ var inView=false;
+ var list3=[].map.call(arts,function(a){return{a:a,txt:a.querySelector('div:not(.ghostname):not(.bento)'),ph:a.querySelectorAll('.bento>div'),g:a.querySelector('.ghostname'),vids:a.querySelectorAll('video'),
   nums:[].map.call(a.querySelectorAll('.results b'),function(b){var m=b.textContent.match(/^(\D*)([\d.]+)(.*)$/);return{b:b,a:m[1],n:+m[2].replace(/\./g,''),z:m[3]}})}});
  function target(){
   var r=cases.getBoundingClientRect(),H=innerHeight;
@@ -279,6 +297,8 @@ header .btn{padding:9px 18px;font-size:14px}
   list3.forEach(function(o,k){
    var e=pos-k,m=Math.abs(e),show=m<.98;
    o.a.style.visibility=show?'visible':'hidden';
+   /* las marcas van apiladas: solo se reproducen los videos de la que se ve */
+   o.vids.forEach(function(v){if(show&&inView)play(v);else v.pause()});
    if(!show)return;
    o.a.style.zIndex=Math.round(10-m*9);
    o.txt.style.opacity=1-cl((m-.08)/.42);
@@ -304,6 +324,10 @@ header .btn{padding:9px 18px;font-size:14px}
  }
  function cloop(){craf=0;var g=target();cpos+=(g-cpos)*.15;if(Math.abs(g-cpos)<.006)cpos=g;stage(cpos);if(cpos!==g&&!d.hidden)craf=requestAnimationFrame(cloop)}
  function slide(){head.classList.toggle('solid',scrollY>20);if(!still&&!craf)craf=requestAnimationFrame(cloop)}
+ if(!still)new IntersectionObserver(function(es){inView=es[0].isIntersecting;stage(cpos)}).observe(cases);
+ /* el menú marca la sección en la que vas */
+ var links=d.querySelectorAll('header nav a:not(.btn)'),spy=new IntersectionObserver(function(es){es.forEach(function(e){links.forEach(function(a){if(a.hash==='#'+e.target.id)a.classList.toggle('on',e.isIntersecting)})})},{rootMargin:'-50% 0px -50% 0px'});
+ ['historia','trabajo','clientes'].forEach(function(id){spy.observe(d.getElementById(id))});
  function fit(){
   var W=innerWidth,H=scene.clientHeight;
   if(W>900){var s=Math.min(1.1,(H-190)/600,(W*.48)/560);board.style.transform='translateY(-50%) scale('+s+')'}
